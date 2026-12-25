@@ -6,7 +6,7 @@
   "tagline": "Realistic Weekly Planning & Review Worksheets",
   "siteUrl": "https://weekcadence.github.io",
   "basePath": "",
-  "ga4MeasurementId": "",
+  "ga4MeasurementId": "G-46WBQ88YC9",
   "priceUsd": 19,
   "checkoutUrl": "https://www.creem.io/payment/prod_4sMNOd9EPsCaPTIhbg7Adr",
   "supportEmail": "lshizhen56@gmail.com",
@@ -1908,5 +1908,7 @@
   "guides": [
     "realistic-weekly-deep-work-capacity",
     "weekly-priority-review-scorecard"
-  ]
+  ],
+  "ga4PropertyId": "571618927",
+  "gscVerification": "9umnhZiKDB9FhoJ5s39AcPWC6lGtesngOYpNX484Cco"
 }

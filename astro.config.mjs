@@ -39,10 +39,13 @@ function rehypePrefixBase() {
   return (tree) => {
     if (!base || base === '/') return;
     const walk = (node) => {
-      if (node && node.type === 'element' && node.tagName === 'a' && typeof node.properties?.href === 'string') {
-        const href = node.properties.href;
-        if (href.startsWith('/') && !href.startsWith('//') && !href.startsWith(base + '/') && href !== base) {
-          node.properties.href = `${base}${href}`;
+      if (node && node.type === 'element') {
+        const attr = node.tagName === 'a' ? 'href' : (node.tagName === 'img' ? 'src' : '');
+        if (attr && typeof node.properties?.[attr] === 'string') {
+          const value = node.properties[attr];
+          if (value.startsWith('/') && !value.startsWith('//') && !value.startsWith(base + '/') && value !== base) {
+            node.properties[attr] = `${base}${value}`;
+          }
         }
       }
       if (node && node.type === 'raw' && typeof node.value === 'string') {
