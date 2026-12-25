@@ -1,0 +1,70 @@
+---
+import siteConfig from '../config/site.config.json';
+import content from '../data/content.json';
+import { withBase } from '../lib/site';
+
+const year = new Date().getFullYear();
+const homeHref = withBase('/');
+const tools = content.tools.map((tool: any) => ({
+  href: withBase('/tools/' + tool.slug + '/'),
+  label: tool.navLabel,
+}));
+const badges = content.deliverables.badges.slice(0, 3);
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href={homeHref} aria-label={`${siteConfig.brandName} home`}>
+          <img
+            class="brand-logo"
+            src={withBase('/images/' + siteConfig.slug + '-logo.svg')}
+            alt=""
+            width="40"
+            height="40"
+          />
+          <span class="brand-word">{siteConfig.brandName}</span>
+        </a>
+        <p>{siteConfig.tagline}</p>
+        <div class="footer-badges">
+          {badges.map((badge) => <span>{badge}</span>)}
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Free tools</h3>
+        <ul>
+          {tools.map((tool) => (
+            <li><a href={tool.href}>{tool.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Learn &amp; upgrade</h3>
+        <ul>
+          <li><a href={withBase('/guides/')}>All field guides</a></li>
+          <li><a href={withBase('/pro-kit/')}>{siteConfig.productName}</a></li>
+          <li><a href={withBase('/#free-tools')}>Free tool library</a></li>
+          <li><a href={withBase('/#pricing')}>Pricing &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Policies &amp; support</h3>
+        <ul>
+          <li><a href={withBase('/privacy/')}>Privacy Policy</a></li>
+          <li><a href={withBase('/refund-policy/')}>Refund Policy</a></li>
+          <li><a href={withBase('/terms/')}>Terms of Service</a></li>
+          <li><a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {siteConfig.brandName}. Built for people who prefer real numbers to guesswork.</p>
+      <p>{siteConfig.serviceOnly ? 'Prices in USD · Scoped services confirmed in writing before payment.' : 'Prices in USD · Digital products delivered instantly after checkout.'}</p>
+    </div>
+  </div>
+</footer>

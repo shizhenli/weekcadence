@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+const supportEmail = siteConfig.supportEmail;
+---
+
+<BaseLayout
+  title={`Refund Policy | ${siteConfig.brandName}`}
+  description={`${siteConfig.brandName}'s refund policy for the ${siteConfig.productName}, including eligibility, how to request a refund, processing times and your consumer rights.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Refund Policy</span>
+        </nav>
+        <span class="eyebrow">Legal</span>
+        <h1>Refund Policy</h1>
+        <p>
+          We want {siteConfig.productName} to be genuinely useful in your workflow.
+          If it does not fit, here is how our refund and cancellation process works.
+        </p>
+        <span class="policy-updated">Effective date: December 25, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="policy-wrap">
+    <div class="container">
+      <div class="policy-card">
+        <div class="prose">
+          {siteConfig.serviceOnly ? (
+            <>
+              <h2>1. Written scope before any payment</h2>
+              <p>
+                {siteConfig.brandName} provides a scoped service rather than an
+                instant digital download. The deliverables, revision rounds, timeline,
+                fee and assumptions are confirmed in writing by email before any
+                payment is due. No online checkout or automatic charge is used on
+                this site.
+              </p>
+
+              <h2>2. Deposits and scheduling</h2>
+              <p>
+                If a written scope includes a deposit, the deposit reserves calendar
+                time and is applied to the agreed fee. Because a deposit holds time
+                that cannot be sold to another client, it is refundable only where
+                the written scope says so or where applicable law requires it.
+              </p>
+
+              <h2>3. Cancellation and changes</h2>
+              <p>
+                You may cancel or pause work by email. Work already completed and
+                third-party costs already committed are payable for the period up to
+                the date of cancellation. If you cancel before work begins and no
+                third-party cost has been committed, any deposit is refunded in full.
+              </p>
+
+              <h2>4. Making a refund request</h2>
+              <p>
+                Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a> with the
+                subject line “Refund request”. Include the email address used for the
+                engagement, any written scope reference and a short note about the
+                issue. We will confirm receipt and reply, usually within two business
+                days.
+              </p>
+
+              <h2>5. How approved refunds are paid</h2>
+              <p>
+                Approved refunds are returned by the same payment method used for the
+                engagement. Bank and payment-provider processing times vary, so allow
+                5–10 business days after approval for the credit to appear.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>1. 14-day money-back guarantee</h2>
+              <p>
+                If you are not satisfied with {siteConfig.productName}, you may
+                request a refund within <strong>14 calendar days</strong> of your
+                purchase. We offer this guarantee so you can try the workbook and
+                workflow without pressure.
+              </p>
+
+              <h2>2. How digital delivery works</h2>
+              <p>
+                The product is a digital download delivered after checkout. Your
+                download link and receipt are sent to the email address you use at
+                checkout. If you do not see the email, check your spam or promotions
+                folder and then contact us at
+                <a href={`mailto:${supportEmail}`}>{supportEmail}</a> so we can resend
+                the files.
+              </p>
+
+              <h2>3. When a refund is available</h2>
+              <p>Within the 14-day window, we will approve a refund if:</p>
+              <ul>
+                <li>you cannot open or use the files and we cannot resolve the issue;</li>
+                <li>you were charged twice for the same order by mistake;</li>
+                <li>the product you received is materially different from the description on this site; or</li>
+                <li>you are not satisfied with the product for any other reason covered by our guarantee.</li>
+              </ul>
+
+              <h2>4. How to request a refund</h2>
+              <p>
+                Email <a href={`mailto:${supportEmail}`}>{supportEmail}</a> within 14
+                days of purchase with the subject line “Refund request”. Include the
+                email address used for the purchase, your order number or receipt
+                reference if you have it, and a brief note about what did not work.
+                We will confirm receipt and let you know the outcome, usually within
+                two business days.
+              </p>
+
+              <h2>5. How refunds are paid</h2>
+              <p>
+                Approved refunds are issued to the original payment method through
+                Creem, our payment provider and merchant of record. Once the refund is
+                processed, banks and card issuers typically take 5–10 business days to
+                post the credit, although timing can vary. Any payment processor fees
+                or currency differences are handled under the payment provider’s
+                policies and applicable law.
+              </p>
+            </>
+          )}
+
+          <h2>6. Limits and exceptions</h2>
+          <p>
+            Requests made after the applicable window may be declined, except where
+            applicable law requires otherwise. We may also decline a request if we
+            reasonably believe it is fraudulent, abusive or connected to a breach of
+            our Terms of Service, such as sharing or reselling the files or scope
+            materials.
+          </p>
+          <p>
+            Nothing in this policy excludes or limits any statutory cancellation or
+            consumer right you have under the law of the place where you live. If
+            local law gives you a longer cancellation period or a right that conflicts
+            with this policy, that law will apply.
+          </p>
+
+          <h2>7. Payment disputes</h2>
+          <p>
+            If you have a billing concern, please contact us before filing a
+            chargeback so we can help quickly. If a chargeback is filed, we may
+            suspend the associated license or engagement while the payment provider
+            reviews the transaction and may provide order, scope and delivery records
+            to respond.
+          </p>
+
+          <h2>8. Free tools</h2>
+          <p>
+            The free web calculators on {siteConfig.brandName} are available at no
+            charge and do not require a purchase. Nothing in this refund policy
+            affects your ability to use those free tools.
+          </p>
+
+          <h2>9. Changes to this policy</h2>
+          <p>
+            We may update this policy from time to time. The version in effect at
+            the time of your purchase or written scope applies to that purchase or
+            engagement. Any update will be posted on this page with a new effective
+            date.
+          </p>
+
+          <h2>10. Contact us</h2>
+          <p>
+            For refund questions or help with an order or written scope, email
+            <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. You can also
+            review our <a href={withBase('/terms/')}>Terms of Service</a> and
+            <a href={withBase('/privacy/')}>Privacy Policy</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

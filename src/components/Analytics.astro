@@ -1,0 +1,63 @@
+---
+import siteConfig from '../config/site.config.json';
+
+const gaId = String(siteConfig.ga4MeasurementId || '').trim();
+---
+
+{gaId && (
+  <Fragment>
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+    ></script>
+    <script is:inline define:vars={{ gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId, { send_page_view: true });
+    </script>
+  </Fragment>
+)}
+
+<script is:inline>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+
+    window.trackSiteEvent = function (name, params) {
+      try {
+        var payload = Object.assign(
+          {
+            page_path: window.location.pathname,
+            transport_type: 'beacon'
+          },
+          params || {}
+        );
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', name, payload);
+        } else {
+          window.dataLayer.push(Object.assign({ event: name }, payload));
+        }
+      } catch (error) {
+        /* Analytics must never interrupt a visitor's workflow. */
+      }
+    };
+
+    document.addEventListener('click', function (event) {
+      var target = event.target instanceof Element
+        ? event.target.closest('[data-track-cta]')
+        : null;
+
+      if (!target) return;
+
+      window.trackSiteEvent('buy_cta_click', {
+        cta_id: target.getAttribute('data-track-cta') || 'unknown',
+        cta_text: (target.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 80),
+        link_url: target.getAttribute('href') || ''
+      });
+    });
+  })();
+</script>

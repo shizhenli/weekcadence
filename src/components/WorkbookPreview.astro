@@ -1,0 +1,162 @@
+---
+import siteConfig from '../config/site.config.json';
+import content from '../data/content.json';
+import { withBase } from '../lib/site';
+
+const workbook = content.workbook;
+const tabs: any[] = workbook.tabs;
+const stats: any[] = workbook.stats;
+---
+
+<div class="workbook-card" data-workbook>
+  <div class="workbook-layout">
+    <div class="workbook-main">
+      <div class="wb-tabs" role="tablist" aria-label={`${siteConfig.productName} workbook preview`}>
+        {tabs.map((tab, index) => (
+          <button
+            class="wb-tab"
+            id={`wb-tab-${tab.key}`}
+            type="button"
+            role="tab"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            aria-controls={`wb-panel-${tab.key}`}
+            tabindex={index === 0 ? 0 : -1}
+            data-wb-tab={tab.key}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="wb-panels">
+        {tabs.map((tab, tabIndex) => (
+          <div
+            class="wb-panel"
+            id={`wb-panel-${tab.key}`}
+            role="tabpanel"
+            aria-labelledby={`wb-tab-${tab.key}`}
+            data-wb-panel={tab.key}
+            hidden={tabIndex !== 0}
+          >
+            <div class="sheet">
+              <div class="sheet-top">
+                <span class="sheet-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="sheet-title">{tab.sheetTitle}</span>
+              </div>
+              <div class="sheet-scroll">
+                <table class="sheet-table">
+                  <caption class="sr-only">{tab.label} worksheet preview</caption>
+                  <thead>
+                    <tr>
+                      {tab.columns.map((column, columnIndex) => (
+                        <th scope="col" class:list={{ num: (tab.numericCols || []).includes(columnIndex) }}>{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tab.rows.map((row) => (
+                      <tr>
+                        {row.map((cell, cellIndex) => (
+                          <td class:list={{ num: (tab.numericCols || []).includes(cellIndex), positive: String(cell).startsWith('+') }}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                    {tab.highlight && (
+                      <tr class="highlight">
+                        {tab.highlight.map((cell, cellIndex) => (
+                          <td class:list={{ num: (tab.numericCols || []).includes(cellIndex), positive: String(cell).startsWith('+') }}>{cell}</td>
+                        ))}
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+              <div class="sheet-footer">
+                <span>{tab.footer}</span>
+                <span class="sheet-pill">{tab.pill}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="workbook-side">
+      <span class="eyebrow">{workbook.sideEyebrow}</span>
+      <h3>{workbook.sideTitle}</h3>
+      <p>{workbook.sideLead}</p>
+      <div class="wb-image">
+        <img
+          src={withBase('/images/' + siteConfig.slug + '-workbook.svg')}
+          alt={workbook.imageAlt}
+          width="1000"
+          height="760"
+          loading="lazy"
+        />
+      </div>
+      <div class="wb-stat-row">
+        {stats.map((stat) => (
+          <div class="wb-stat">
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+      <p class="wb-caption">{workbook.caption}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var roots = Array.prototype.slice.call(document.querySelectorAll('[data-workbook]'));
+
+    roots.forEach(function (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-wb-tab]'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('[data-wb-panel]'));
+      if (!tabs.length || !panels.length) return;
+
+      function activate(key, moveFocus) {
+        tabs.forEach(function (tab) {
+          var isActive = tab.getAttribute('data-wb-tab') === key;
+          tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          tab.setAttribute('tabindex', isActive ? '0' : '-1');
+          if (isActive && moveFocus) tab.focus();
+        });
+
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-wb-panel') !== key;
+        });
+      }
+
+      var initial = tabs[0].getAttribute('data-wb-tab') || 'tab1';
+      activate(initial, false);
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activate(tab.getAttribute('data-wb-tab') || initial, false);
+        });
+
+        tab.addEventListener('keydown', function (event) {
+          var nextIndex = index;
+
+          if (event.key === 'ArrowRight') {
+            nextIndex = (index + 1) % tabs.length;
+          } else if (event.key === 'ArrowLeft') {
+            nextIndex = (index - 1 + tabs.length) % tabs.length;
+          } else if (event.key === 'Home') {
+            nextIndex = 0;
+          } else if (event.key === 'End') {
+            nextIndex = tabs.length - 1;
+          } else {
+            return;
+          }
+
+          event.preventDefault();
+          var nextTab = tabs[nextIndex];
+          activate(nextTab.getAttribute('data-wb-tab') || initial, true);
+        });
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,97 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import siteConfig from '../config/site.config.json';
+import { absoluteUrl, withBase } from '../lib/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  ogType?: string;
+  jsonLd?: any[];
+  noindex?: boolean;
+  noCanonical?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  image = siteConfig.heroImage,
+  ogType = 'website',
+  jsonLd = [],
+  noindex = false,
+  noCanonical = false,
+  bodyClass = '',
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname || '/', siteConfig.siteUrl).href;
+const ogImageUrl = absoluteUrl(image);
+const variant = siteConfig.designVariant || 'editorial-warm';
+const fontMap: Record<string, string> = {
+  'editorial-warm': 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
+  'swiss-clean': 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap',
+  'architect-slate': 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap',
+  'studio-calm': 'https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap',
+};
+const fontHref = fontMap[variant] || fontMap['editorial-warm'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noCanonical ? null : <link rel="canonical" href={canonicalUrl} />}
+    {
+      noindex
+        ? <meta name="robots" content="noindex, follow" />
+        : <meta name="robots" content="index, follow, max-image-preview:large" />
+    }
+    <meta name="theme-color" content={siteConfig.theme.bg} />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" type="image/svg+xml" href={withBase('/images/' + siteConfig.slug + '-logo.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/images/' + siteConfig.slug + '-logo.svg')} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontHref} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={`${siteConfig.brandName} — ${siteConfig.tagline}`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <Analytics />
+  </head>
+  <body data-variant={variant} class={bodyClass}>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

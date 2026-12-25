@@ -1,0 +1,131 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase, stripBase } from '../lib/site';
+import content from '../data/content.json';
+
+const current = stripBase(Astro.url.pathname);
+const homeHref = withBase('/');
+const guidesHref = withBase('/guides/');
+const proKitHref = withBase('/pro-kit/');
+const checkoutHref = withBase(siteConfig.checkoutUrl);
+const ctaLabel = siteConfig.serviceOnly
+  ? 'Request a Quote'
+  : `Get the Kit · $${siteConfig.productPriceUsd}`;
+
+const tools = content.tools.map((tool: any) => ({
+  href: withBase('/tools/' + tool.slug + '/'),
+  route: '/tools/' + tool.slug + '/',
+  label: tool.navLabel,
+  hint: tool.navHint,
+}));
+
+function isActive(route: string) {
+  if (route === '/') return current === '/';
+  return current === route || current.startsWith(route);
+}
+
+const toolsActive = current.startsWith('/tools/');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={homeHref} aria-label={`${siteConfig.brandName} home`}>
+      <img
+        class="brand-logo"
+        src={withBase('/images/' + siteConfig.slug + '-logo.svg')}
+        alt=""
+        width="40"
+        height="40"
+      />
+      <span class="brand-word">{siteConfig.brandName}</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      id="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <details class="nav-dropdown">
+        <summary class:list={['nav-link', { 'is-active': toolsActive }]}>
+          Free tools
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
+        <div class="nav-dropdown__menu">
+          {tools.map((tool) => (
+            <a href={tool.href} class:list={{ 'is-active': current === tool.route }}>
+              {tool.label}
+              <span>{tool.hint}</span>
+            </a>
+          ))}
+        </div>
+      </details>
+
+      <a class:list={['nav-link', { 'is-active': isActive('/guides/') }]} href={guidesHref}>
+        Guides
+      </a>
+      <a class:list={['nav-link', { 'is-active': isActive('/pro-kit/') }]} href={proKitHref}>
+        Pro Kit
+      </a>
+      <a
+        class="btn btn--primary btn--sm header-cta"
+        href={checkoutHref}
+        data-track-cta="header_cta"
+      >
+        {ctaLabel}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var toggle = document.getElementById('nav-toggle');
+    var nav = document.getElementById('primary-nav');
+
+    if (!toggle || !nav) return;
+
+    function closeMenu() {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      nav.classList.remove('is-open');
+      document.body.classList.remove('nav-open');
+    }
+
+    toggle.addEventListener('click', function () {
+      var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+      nav.classList.toggle('is-open', !isOpen);
+      document.body.classList.toggle('nav-open', !isOpen);
+    });
+
+    nav.addEventListener('click', function (event) {
+      var link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (link) closeMenu();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    document.addEventListener('click', function (event) {
+      if (window.innerWidth > 920) return;
+      if (!nav.classList.contains('is-open')) return;
+      if (!(event.target instanceof Node)) return;
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+        closeMenu();
+      }
+    });
+  })();
+</script>

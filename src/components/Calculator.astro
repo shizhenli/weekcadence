@@ -1,0 +1,498 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+interface Props {
+  tool: any;
+}
+
+const { tool } = Astro.props;
+const calc: any = tool.calc;
+const fields: any[] = calc.fields || [];
+const results: any[] = calc.results || [];
+const mainResult: any = results[0] || { key: 'value', label: 'Result', format: 'text' };
+const sideResults: any[] = results.slice(1);
+const breakdown: any[] = calc.breakdown || [];
+const proKitHref = withBase('/pro-kit/');
+const calcData = JSON.stringify(calc).replace(/</g, '\\u003c');
+const ctaLabel = siteConfig.serviceOnly
+  ? 'Request a Scoped Quote'
+  : `Explore the $${siteConfig.productPriceUsd} Pro Kit`;
+---
+
+<div class="calculator-card" id="tool-calculator" data-calculator data-tool={tool.slug} data-calc={calcData}>
+  <div class="calculator-top">
+    <div>
+      <span class="calculator-title">{calc.title}</span>
+      <p class="calculator-sub">{calc.subtitle}</p>
+    </div>
+    <div class="preset-row" role="group" aria-label="Example scenarios">
+      {calc.presets.map((preset: any, index: number) => (
+        <button
+          class:list={['preset-btn', { 'is-active': index === 0 }]}
+          type="button"
+          data-preset={preset.key}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {preset.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="calc-body">
+    <div class="calc-form">
+      <form class="calc-fields" id="calc-form" autocomplete="off" onsubmit="return false">
+        <div class="settings-grid">
+          {fields.map((field: any) => (
+            field.type === 'checkbox' ? (
+              <label class="check-field field--full">
+                <input
+                  type="checkbox"
+                  data-field={field.key}
+                  checked={field.default === true ? true : undefined}
+                />
+                <span>
+                  <strong>{field.label}</strong>
+                  {field.hint ? <small>{field.hint}</small> : null}
+                </span>
+              </label>
+            ) : field.type === 'select' ? (
+              <div class="field">
+                <label for={`calc-${field.key}`}>{field.label}</label>
+                <select id={`calc-${field.key}`} data-field={field.key}>
+                  {field.options.map((option: any) => (
+                    <option
+                      value={option.value}
+                      selected={String(option.value) === String(field.default) ? true : undefined}
+                    >
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                {field.hint ? <p class="field-hint">{field.hint}</p> : null}
+              </div>
+            ) : field.type === 'range' ? (
+              <div class="field">
+                <label for={`calc-${field.key}`}>
+                  {field.label}
+                  <span data-range-output={field.key}>{field.default}{field.unit || ''}</span>
+                </label>
+                <input
+                  id={`calc-${field.key}`}
+                  type="range"
+                  data-field={field.key}
+                  min={field.min}
+                  max={field.max}
+                  step={field.step}
+                  value={field.default}
+                />
+                {field.hint ? <p class="field-hint">{field.hint}</p> : null}
+              </div>
+            ) : (
+              <div class="field">
+                <label for={`calc-${field.key}`}>{field.label}</label>
+                <div class="input-wrap">
+                  {field.prefix ? <span>{field.prefix}</span> : null}
+                  <input
+                    id={`calc-${field.key}`}
+                    type="number"
+                    data-field={field.key}
+                    min={field.min}
+                    max={field.max}
+                    step={field.step}
+                    value={field.default}
+                    inputmode="decimal"
+                  />
+                  {field.unit ? <span class="input-unit">{field.unit}</span> : null}
+                </div>
+                {field.hint ? <p class="field-hint">{field.hint}</p> : null}
+              </div>
+            )
+          ))}
+        </div>
+      </form>
+
+      <div class="calc-actions">
+        <button class="btn btn--primary" type="button" data-calc-run>Calculate</button>
+        <button class="btn btn--ghost" type="button" data-calc-copy>Copy summary</button>
+      </div>
+      <p class="calc-note">
+        {calc.note || 'Every number runs in your browser. Nothing you type is sent to a server.'}
+      </p>
+    </div>
+
+    <aside class="calc-result" aria-live="polite">
+      <div class="result-kicker">{calc.kicker || 'Live estimate'}</div>
+
+      <div class="result-quote">
+        <p class="result-label">{mainResult.label}</p>
+        <p class:list={['result-main', { 'result-main--text': mainResult.format === 'text' }]}>
+          <span data-result={mainResult.key}>—</span>
+        </p>
+        {mainResult.sub ? <p class="result-sub">{mainResult.sub}</p> : null}
+      </div>
+
+      <div class="result-grid">
+        {sideResults.map((result: any) => (
+          <div class="result-metric">
+            <p class="result-metric__label">{result.label}</p>
+            <p class="result-metric__value" data-result={result.key}>—</p>
+            {result.sub ? <p class="result-metric__sub">{result.sub}</p> : null}
+          </div>
+        ))}
+      </div>
+
+      <div class="result-tips" data-tips hidden></div>
+
+      <div class="breakdown-wrap">
+        <h3 class="tool-subhead">Breakdown</h3>
+        <table class="breakdown-table">
+          <tbody>
+            {breakdown.map((row: any) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td data-breakdown={row.key}>—</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="upgrade-strip">
+        <div class="upgrade-strip__text">
+          <strong>Want this logic ready for every project?</strong>
+          <span>
+            {siteConfig.productName} keeps your inputs, formulas and records organized in one offline workbook — no rebuilding tabs.
+          </span>
+        </div>
+        <a class="btn btn--light" href={proKitHref} data-track-cta={`calc_${tool.slug}_upgrade`}>
+          {ctaLabel}
+        </a>
+        <div class="upgrade-strip__links">
+          <a href={withBase('/guides/')}>Read the field guides</a>
+          <a href={proKitHref}>See what is inside →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="calc-note">
+      Enable JavaScript to use the live calculator. Every formula is also listed
+      on this page so you can reproduce it in a spreadsheet.
+    </p>
+  </noscript>
+</div>
+
+<script>
+  (function () {
+    var roots = Array.prototype.slice.call(document.querySelectorAll('[data-calculator]'));
+    if (!roots.length) return;
+
+    roots.forEach(initCalculator);
+
+    function initCalculator(root) {
+      var rawData = root.getAttribute('data-calc');
+      if (!rawData) return;
+
+      var calc;
+      try {
+        calc = JSON.parse(rawData);
+      } catch (error) {
+        return;
+      }
+
+      var fields = calc.fields || [];
+      var fieldMap = {};
+      fields.forEach(function (field) { fieldMap[field.key] = field; });
+
+      var inputs = Array.prototype.slice.call(root.querySelectorAll('[data-field]'));
+      var toast = root.querySelector('.toast');
+      var last = null;
+      var toastTimer = null;
+      var fmtMeta = {};
+
+      (calc.results || []).forEach(function (row) { fmtMeta[row.key] = row; });
+      (calc.breakdown || []).forEach(function (row) {
+        if (!fmtMeta[row.key]) fmtMeta[row.key] = row;
+      });
+
+      function num(value, fallback) {
+        var parsed = parseFloat(value);
+        return isFinite(parsed) ? parsed : (fallback || 0);
+      }
+
+      function format(value, fmt, digits) {
+        var d = typeof digits === 'number' ? digits : 0;
+        var n = Number(value);
+        if (!isFinite(n)) n = 0;
+        if (fmt === 'currency') {
+          return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+        }
+        if (fmt === 'percent') {
+          return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+        }
+        if (fmt === 'integer') {
+          return Math.round(n).toLocaleString('en-US');
+        }
+        if (fmt === 'number') {
+          return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+        }
+        return String(value === null || value === undefined ? '' : value);
+      }
+
+      function readValues() {
+        var values = {};
+        fields.forEach(function (field) {
+          if (field.type === 'checkbox') values[field.key] = !!field.default;
+          else if (field.type === 'number' || field.type === 'range') values[field.key] = num(field.default, 0);
+          else values[field.key] = field.default;
+        });
+        inputs.forEach(function (input) {
+          var key = input.getAttribute('data-field');
+          var field = fieldMap[key];
+          if (!field) return;
+          if (field.type === 'checkbox') values[key] = !!input.checked;
+          else if (field.type === 'number' || field.type === 'range') values[key] = num(input.value, 0);
+          else values[key] = input.value;
+        });
+        return values;
+      }
+
+      function evaluate(values) {
+        var fn;
+        try {
+          fn = new Function('v', '"use strict";\n' + String(calc.compute || 'return {};') + '\n//# sourceURL=calculator-formula.js');
+        } catch (error) {
+          return { __error: String(error) };
+        }
+        try {
+          var output = fn(values);
+          return output && typeof output === 'object' ? output : {};
+        } catch (error2) {
+          return { __error: String(error2) };
+        }
+      }
+
+      function updateRangeOutputs() {
+        inputs.forEach(function (input) {
+          var field = fieldMap[input.getAttribute('data-field')];
+          if (!field || field.type !== 'range') return;
+          var output = root.querySelector('[data-range-output="' + field.key + '"]');
+          if (output) output.textContent = input.value + (field.unit || '');
+        });
+      }
+
+      function resolvePlaceholder(key, values, metrics) {
+        if (metrics && Object.prototype.hasOwnProperty.call(metrics, key)) {
+          var meta = fmtMeta[key];
+          if (meta) return format(metrics[key], meta.format, meta.digits);
+          return String(metrics[key]);
+        }
+        if (Object.prototype.hasOwnProperty.call(values, key)) {
+          var field = fieldMap[key];
+          if (field && field.type === 'checkbox') return values[key] ? 'yes' : 'no';
+          return String(values[key]);
+        }
+        return '';
+      }
+
+      function track(trigger, values, metrics) {
+        var first = (calc.results || [])[0];
+        var payload = {
+          tool: root.getAttribute('data-tool') || '',
+          trigger: trigger || 'calculate',
+          page_path: window.location.pathname
+        };
+        if (first && metrics && Object.prototype.hasOwnProperty.call(metrics, first.key)) {
+          var primary = Number(metrics[first.key]);
+          if (isFinite(primary)) payload.primary_value = Math.round(primary * 100) / 100;
+        }
+        try {
+          if (typeof window.trackSiteEvent === 'function') {
+            window.trackSiteEvent('tool_calculate', payload);
+          }
+        } catch (error) {
+          /* Analytics must never break the calculator. */
+        }
+      }
+
+      function render(trigger) {
+        var values = readValues();
+        var metrics = evaluate(values);
+
+        if (metrics.__error) {
+          root.querySelectorAll('[data-result],[data-breakdown]').forEach(function (el) {
+            el.textContent = '—';
+          });
+          return;
+        }
+
+        (calc.results || []).forEach(function (row) {
+          var el = root.querySelector('[data-result="' + row.key + '"]');
+          if (el) el.textContent = format(metrics[row.key], row.format, row.digits);
+        });
+
+        (calc.breakdown || []).forEach(function (row) {
+          var el = root.querySelector('[data-breakdown="' + row.key + '"]');
+          if (el) el.textContent = format(metrics[row.key], row.format, row.digits);
+        });
+
+        var tipsEl = root.querySelector('[data-tips]');
+        if (tipsEl) {
+          tipsEl.innerHTML = '';
+          (calc.tips || []).forEach(function (tip) {
+            var show = false;
+            try {
+              show = !!new Function('v', 'm', 'return (' + String(tip.when || 'false') + ');')(values, metrics);
+            } catch (error) {
+              show = false;
+            }
+            if (!show) return;
+            var item = document.createElement('div');
+            item.className = 'calc-tip calc-tip--' + (tip.level || 'info');
+            item.textContent = tip.text;
+            tipsEl.appendChild(item);
+          });
+          tipsEl.hidden = tipsEl.childNodes.length === 0;
+        }
+
+        last = { values: values, metrics: metrics };
+        if (trigger) track(trigger, values, metrics);
+      }
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      function buildCopyText() {
+        if (!last) render(null);
+        var values = last ? last.values : readValues();
+        var metrics = last ? last.metrics : {};
+        var copy = calc.copy || {};
+        var lines = [];
+        if (copy.title) lines.push(String(copy.title));
+        (copy.lines || []).forEach(function (line) {
+          var text = String(line).replace(/\{([a-zA-Z0-9_]+)\}/g, function (match, key) {
+            if (key === 'date') {
+              return new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            }
+            return resolvePlaceholder(key, values, metrics);
+          });
+          lines.push(text);
+        });
+        if (copy.footer) {
+          lines.push('');
+          lines.push(String(copy.footer));
+        }
+        return lines.join('\n');
+      }
+
+      function fallbackCopy(text) {
+        var textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-1000px';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        var copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (error) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      function copyText() {
+        var text = buildCopyText();
+        var successMessage = 'Copied. Paste it into your notes, spreadsheet or message.';
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () { showToast(successMessage); },
+            function () {
+              var copied = fallbackCopy(text);
+              showToast(copied ? successMessage : 'Copy failed. Select the numbers and copy manually.');
+            }
+          );
+        } else {
+          var copied = fallbackCopy(text);
+          showToast(copied ? successMessage : 'Copy failed. Select the numbers and copy manually.');
+        }
+      }
+
+      function applyPreset(key) {
+        var preset = (calc.presets || []).filter(function (item) { return item.key === key; })[0];
+        if (!preset) return;
+
+        inputs.forEach(function (input) {
+          var fieldKey = input.getAttribute('data-field');
+          var field = fieldMap[fieldKey];
+          if (!field) return;
+          var hasPresetValue = preset.values && Object.prototype.hasOwnProperty.call(preset.values, fieldKey);
+          var value = hasPresetValue ? preset.values[fieldKey] : field.default;
+          if (field.type === 'checkbox') input.checked = !!value;
+          else input.value = String(value);
+        });
+
+        root.querySelectorAll('[data-preset]').forEach(function (button) {
+          var active = button.getAttribute('data-preset') === key;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        updateRangeOutputs();
+        render('preset');
+      }
+
+      root.addEventListener('input', function (event) {
+        if (!(event.target instanceof Element)) return;
+        if (!event.target.hasAttribute('data-field')) return;
+        updateRangeOutputs();
+        render(null);
+      });
+
+      root.addEventListener('change', function (event) {
+        if (!(event.target instanceof Element)) return;
+        if (!event.target.hasAttribute('data-field')) return;
+        updateRangeOutputs();
+        render(null);
+      });
+
+      root.addEventListener('click', function (event) {
+        if (!(event.target instanceof Element)) return;
+
+        var presetButton = event.target.closest('[data-preset]');
+        if (presetButton) {
+          applyPreset(presetButton.getAttribute('data-preset'));
+          return;
+        }
+
+        if (event.target.closest('[data-calc-run]')) {
+          render('calculate');
+          showToast('Estimate updated with your latest numbers.');
+          return;
+        }
+
+        if (event.target.closest('[data-calc-copy]')) {
+          copyText();
+        }
+      });
+
+      updateRangeOutputs();
+      render(null);
+    }
+  })();
+</script>

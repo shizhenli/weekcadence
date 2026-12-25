@@ -1,0 +1,294 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkbookPreview from '../components/WorkbookPreview.astro';
+import siteConfig from '../config/site.config.json';
+import content from '../data/content.json';
+import { absoluteUrl, withBase } from '../lib/site';
+
+const pageUrl = absoluteUrl('/pro-kit/');
+const checkoutHref = withBase(siteConfig.checkoutUrl);
+const pro = content.proKit;
+const deliverables = content.deliverables;
+const ctaLabel = siteConfig.serviceOnly ? 'Request a Scoped Quote' : pro.cta;
+
+const steps = pro.steps.map((step: any, index: number) => ({
+  num: String(index + 1).padStart(2, '0'),
+  title: step.title,
+  description: step.description,
+}));
+
+const faqs = pro.faqs;
+
+const faqSchema = faqs.map((faq: any) => ({
+  '@type': 'Question',
+  name: faq.q,
+  acceptedAnswer: { '@type': 'Answer', text: faq.a },
+}));
+
+const offerSchema = {
+  '@type': 'Offer',
+  url: `${pageUrl}#get-kit`,
+  price: String(siteConfig.productPriceUsd),
+  priceCurrency: 'USD',
+  availability: 'https://schema.org/InStock',
+  itemCondition: 'https://schema.org/NewCondition',
+};
+
+const productSchema = siteConfig.serviceOnly
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: siteConfig.productName,
+      description: content.seo.proKitDescription,
+      provider: { '@type': 'Organization', name: siteConfig.brandName, url: absoluteUrl('/') },
+      areaServed: 'Worldwide',
+      url: pageUrl,
+      offers: offerSchema,
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: siteConfig.productName,
+      description: content.seo.proKitDescription,
+      brand: { '@type': 'Brand', name: siteConfig.brandName },
+      image: [absoluteUrl('/images/' + siteConfig.slug + '-workbook.svg')],
+      url: pageUrl,
+      sku: String(siteConfig.slug).toUpperCase() + '-PRO-001',
+      offers: offerSchema,
+    };
+
+const jsonLd: any[] = [
+  productSchema,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqSchema,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Pro Kit', item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={content.seo.proKitTitle}
+  description={content.seo.proKitDescription}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero pro-kit-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={withBase('/')}>Home</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span aria-current="page">{pro.breadcrumb}</span>
+      </nav>
+
+      <div class="pro-kit-hero__grid">
+        <div class="pro-kit-hero__copy">
+          <span class="eyebrow">{pro.heroEyebrow}</span>
+          <h1>{pro.heroTitle}</h1>
+          <p>{pro.heroLead}</p>
+
+          <div class="pill-row">
+            {pro.pills.map((pill: string) => (
+              <span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+                {pill}
+              </span>
+            ))}
+          </div>
+
+          <div class="pro-kit-price-line">
+            <strong>${siteConfig.productPriceUsd}</strong>
+            <span>{siteConfig.serviceOnly ? 'USD/mo starting care · scoped before payment' : 'USD · one-time payment'}</span>
+          </div>
+          <p class="pro-kit-hero__note">{pro.note}</p>
+
+          <div class="pro-kit-actions">
+            <a
+              class="btn btn--primary btn--lg"
+              href={checkoutHref}
+              data-track-cta="pro_hero_cta"
+            >
+              {ctaLabel}
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#workbook-preview">
+              {pro.previewBtn}
+            </a>
+          </div>
+        </div>
+
+        <div class="pro-kit-hero__media">
+          <img
+            src={withBase('/images/' + siteConfig.slug + '-workbook.svg')}
+            alt={content.workbook.imageAlt}
+            width="1000"
+            height="760"
+            fetchpriority="high"
+          />
+          <div class="pro-kit-hero__badge">
+            <strong>{siteConfig.serviceOnly ? '3 scopes' : '4 files'}</strong>
+            <span>{siteConfig.serviceOnly ? 'written before payment' : 'one calm system'}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream" id="workbook-preview">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow eyebrow--sage">{pro.previewEyebrow}</span>
+        <h2>{pro.previewTitle}</h2>
+        <p>{pro.previewLead}</p>
+      </div>
+      <WorkbookPreview />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{pro.stepsEyebrow}</span>
+        <h2>{pro.stepsTitle}</h2>
+        <p>{pro.stepsLead}</p>
+      </div>
+
+      <div class="steps-grid">
+        {steps.map((step: any) => (
+          <div class="step-card">
+            <span class="step-card__num">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{pro.deliverablesEyebrow}</span>
+        <h2>{pro.deliverablesTitle}</h2>
+        <p>{pro.deliverablesLead}</p>
+      </div>
+
+      <div class="deliverables-card">
+        <div class="deliverables-head">
+          <h3>{deliverables.head}</h3>
+          <div class="deliverables-badges">
+            {deliverables.badges.map((badge: string) => <span>{badge}</span>)}
+          </div>
+        </div>
+        <div class="deliverables-grid">
+          {deliverables.items.map((item: any) => (
+            <div class="deliverable">
+              <span class="deliverable__icon">{item.icon}</span>
+              <h4>{item.title}</h4>
+              <p>{item.description}</p>
+              <span class="deliverable__file">{item.file}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container--narrow">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{pro.compareEyebrow}</span>
+        <h2>{pro.compareTitle}</h2>
+        <p>{pro.compareLead}</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              {pro.compareHead.map((head: string) => <th scope="col">{head}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {pro.compareRows.map((row: string[]) => (
+              <tr>
+                {row.map((cell: string) => <td>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow">
+      <div class="faq-card">
+        <div class="faq-card__head">
+          <span class="eyebrow">{pro.faqEyebrow}</span>
+          <h2 class="faq-card__title">{pro.faqTitle}</h2>
+        </div>
+        <div class="faq-list">
+          {faqs.map((faq: any, index: number) => (
+            <details class="faq-item" open={index === 0 ? true : undefined}>
+              <summary>
+                <span>{faq.q}</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>{faq.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="get-kit">
+    <div class="container">
+      <div class="buy-box">
+        <div>
+          <span class="eyebrow eyebrow--light">{pro.buyKicker}</span>
+          <h2>{pro.buyTitle}</h2>
+          <p>{pro.buyLead}</p>
+          <ul class="check-list check-list--light">
+            {pro.buyBullets.map((bullet: string) => (
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+                {bullet}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="buy-box__card">
+          <span class="buy-box__kicker">{siteConfig.serviceOnly ? 'Written scope first' : 'One-time payment'}</span>
+          <div class="buy-box__price">
+            ${siteConfig.productPriceUsd}<span>USD</span>
+          </div>
+          <a
+            class="btn btn--primary btn--lg btn--block"
+            href={checkoutHref}
+            data-track-cta="pro_checkout_cta"
+          >
+            {ctaLabel}
+          </a>
+          <p class="buy-box__micro">{pro.buyMicro}</p>
+          <p class="buy-box__micro">
+            14-day guarantee · <a href={withBase('/refund-policy/')}>Refund policy</a>
+          </p>
+          <p class="buy-box__micro">
+            Questions? <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProKitCTA from '../../components/ProKitCTA.astro';
+import content from '../../data/content.json';
+import { getPublishedGuides, guidePath, formatGuideDate } from '../../lib/guides';
+import { absoluteUrl, withBase } from '../../lib/site';
+
+const guides = await getPublishedGuides();
+const pageUrl = absoluteUrl('/guides/');
+const mainTool = content.tools[0];
+const categories = Array.from(new Set(guides.map((guide) => guide.data.category))).slice(0, 3);
+
+const jsonLd: any[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: content.seo.guidesTitle,
+    url: pageUrl,
+    description: content.seo.guidesDescription,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: content.brandName,
+      url: absoluteUrl('/'),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={content.seo.guidesTitle}
+  description={content.seo.guidesDescription}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Guides</span>
+        </nav>
+        <span class="eyebrow eyebrow--sage">{content.brandName} field guides</span>
+        <h1>Practical guides for pricing, planning and protecting your margin.</h1>
+        <p>{content.seo.guidesDescription}</p>
+        <div class="page-hero__meta">
+          {categories.map((category: string) => <span class="meta-pill">{category}</span>)}
+          <span class="meta-pill meta-pill--warm">
+            {guides.length} field {guides.length === 1 ? 'guide' : 'guides'}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {guides.length > 0 ? (
+        <div class="guide-grid">
+          {guides.map((guide) => (
+            <a class="guide-card" href={withBase(guidePath(guide))}>
+              <div class="guide-meta">
+                <span>{guide.data.category}</span>
+                <span>{formatGuideDate(guide.data.publishDate)}</span>
+                <span>{guide.data.readingTime}</span>
+              </div>
+              <h3>{guide.data.title}</h3>
+              <p>{guide.data.description}</p>
+              <span class="link-arrow">Read the guide →</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="callout">
+          <span class="callout__title">Guides are on the way</span>
+          <p>
+            The first field guides are being prepared. In the meantime, try the
+            <a href={withBase('/tools/' + mainTool.slug + '/')}> {mainTool.name}</a>
+            or explore the <a href={withBase('/pro-kit/')}>{content.productName}</a>.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <ProKitCTA
+    ctaId="guides_index_pro_kit"
+    eyebrow="Put the guides to work"
+    title="A complete workflow, ready for your next project."
+    description="The Pro Workbook turns the formulas in these guides into a reusable offline system for inputs, calculations and ongoing records."
+  />
+</BaseLayout>

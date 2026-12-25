@@ -1,0 +1,80 @@
+---
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+const checkoutHref = withBase(siteConfig.checkoutUrl);
+const ctaLabel = siteConfig.serviceOnly ? 'Request a Quote' : 'Get the Pro Kit';
+---
+
+<div
+  class="sticky-offer"
+  id="sticky-offer"
+  role="complementary"
+  aria-label={`${siteConfig.brandName} offer`}
+>
+  <div class="sticky-offer__text">
+    <span class="sticky-offer__eyebrow">{siteConfig.brandName} · {siteConfig.serviceOnly ? `from $${siteConfig.productPriceUsd}/mo` : `$${siteConfig.productPriceUsd} once`}</span>
+    <strong>{siteConfig.serviceOnly ? 'Written scope confirmed before any work or payment — zero auto-renewal.' : 'Keep your inputs, formulas and records organized in one offline workbook.'}</strong>
+  </div>
+  <div class="sticky-offer__actions">
+    <a
+      class="btn btn--light btn--sm"
+      href={checkoutHref}
+      data-track-cta="sticky_offer_cta"
+    >
+      {ctaLabel}
+    </a>
+    <button
+      class="sticky-offer__close"
+      id="sticky-offer-close"
+      type="button"
+      aria-label="Dismiss offer"
+      data-dismiss-offer
+    >
+      ×
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var bar = document.getElementById('sticky-offer');
+    var closeButton = document.getElementById('sticky-offer-close');
+    if (!bar) return;
+
+    var storageKey = (document.body.getAttribute('data-variant') || 'site') + '_offer_dismissed';
+
+    function wasDismissed() {
+      try {
+        return window.sessionStorage.getItem(storageKey) === '1';
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function rememberDismissal() {
+      try {
+        window.sessionStorage.setItem(storageKey, '1');
+      } catch (error) {
+        /* Private browsing modes may block storage; hiding still works. */
+      }
+    }
+
+    if (wasDismissed()) {
+      bar.classList.add('is-hidden');
+      return;
+    }
+
+    window.setTimeout(function () {
+      bar.classList.add('is-visible');
+    }, 1200);
+
+    if (closeButton) {
+      closeButton.addEventListener('click', function () {
+        bar.classList.remove('is-visible');
+        bar.classList.add('is-hidden');
+        rememberDismissal();
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,36 @@
+{
+  "slug": "weekcadence",
+  "siteId": "G14-weekcadence",
+  "brandName": "WeekCadence",
+  "tagline": "Realistic Weekly Planning & Review Worksheets",
+  "niche": "Professionals building a calm realistic weekly schedule",
+  "siteUrl": "https://shizhenli.github.io",
+  "basePath": "/weekcadence",
+  "ga4MeasurementId": "",
+  "productName": "Weekly Planning & Review Kit",
+  "productShortName": "Weekly Planning Kit",
+  "productPriceUsd": 19,
+  "checkoutUrl": "https://www.creem.io/payment/prod_4sMNOd9EPsCaPTIhbg7Adr",
+  "supportEmail": "lshizhen56@gmail.com",
+  "serviceOnly": false,
+  "designVariant": "studio-calm",
+  "heroImage": "/images/weekcadence-hero.jpg",
+  "guideSlugs": [
+    "realistic-weekly-deep-work-capacity",
+    "weekly-priority-review-scorecard"
+  ],
+  "tools": [
+    "/tools/weekly-capacity-calculator/",
+    "/tools/meeting-overload-checker/",
+    "/tools/priority-workload-balancer/",
+    "/tools/weekly-review-scorer/"
+  ],
+  "theme": {
+    "bg": "#F6F8F6",
+    "surface": "#FFFFFF",
+    "ink": "#1C241E",
+    "accent": "#3F6212",
+    "accent_soft": "#ECFCCB",
+    "secondary": "#475569"
+  }
+}

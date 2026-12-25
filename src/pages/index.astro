@@ -1,0 +1,370 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/Calculator.astro';
+import WorkbookPreview from '../components/WorkbookPreview.astro';
+import StickyOffer from '../components/StickyOffer.astro';
+import siteConfig from '../config/site.config.json';
+import content from '../data/content.json';
+import { absoluteUrl, withBase } from '../lib/site';
+import { getPublishedGuides, guidePath, formatGuideDate } from '../lib/guides';
+
+const guides = (await getPublishedGuides()).slice(0, 2);
+const checkoutHref = withBase(siteConfig.checkoutUrl);
+const mainTool = content.tools[0];
+const faqs = content.homeFaqs;
+const pricing = content.pricing;
+const deliverables = content.deliverables;
+const ctaLabel = siteConfig.serviceOnly ? 'Request a Quote' : pricing.cta;
+
+const tools = content.tools.map((tool: any) => ({
+  href: withBase('/tools/' + tool.slug + '/'),
+  icon: tool.icon,
+  title: tool.cardTitle,
+  description: tool.cardDescription,
+  cta: tool.cardCta,
+}));
+
+const iconSvg: Record<string, string> = {
+  ruler: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15 15 3l6 6L9 21z"></path><path d="m7 13 1.5 1.5M10 10l1.5 1.5M13 7l1.5 1.5"></path></svg>',
+  sheet: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M8 4v16M13 4v16"></path></svg>',
+  gauge: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"></path><path d="m12 14 4-5"></path><circle cx="12" cy="14" r="1.5"></circle></svg>',
+  drop: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.5 6-11z"></path><path d="M9 14a3 3 0 0 0 3 3"></path></svg>',
+  home: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"></path><path d="M5 10v10h14V10"></path><path d="M10 20v-6h4v6"></path></svg>',
+  chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"></path><path d="m7 15 4-5 3 3 5-7"></path></svg>',
+  wallet: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M3 10h18M16 14h2"></path></svg>',
+  receipt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg>',
+  scale: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"></path></svg>',
+  users: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0 1 12 0"></path><circle cx="17" cy="9" r="2.5"></circle><path d="M15 14.5a5 5 0 0 1 6 5.5"></path></svg>',
+  hash: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"></path></svg>',
+  calendar: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path></svg>',
+  clock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>',
+  calculator: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h4"></path></svg>',
+  default: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>',
+};
+
+const faqSchema = faqs.map((faq: any) => ({
+  '@type': 'Question',
+  name: faq.q,
+  acceptedAnswer: { '@type': 'Answer', text: faq.a },
+}));
+
+const jsonLd: any[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.brandName,
+    url: absoluteUrl('/'),
+    description: siteConfig.tagline,
+    publisher: {
+      '@type': 'Organization',
+      name: siteConfig.brandName,
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/images/' + siteConfig.slug + '-logo.svg') },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: mainTool.name,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser',
+    url: absoluteUrl('/tools/' + mainTool.slug + '/'),
+    description: mainTool.seoDescription,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqSchema,
+  },
+];
+---
+
+<BaseLayout
+  title={content.seo.homeTitle}
+  description={content.seo.homeDescription}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">{content.hero.eyebrow}</span>
+        <h1 set:html={content.hero.titleHtml}></h1>
+        <p class="hero-lead">{content.hero.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--lg" href="#free-calculator">
+            {content.hero.primaryCta}
+          </a>
+          <a
+            class="btn btn--ghost btn--lg"
+            href={checkoutHref}
+            data-track-cta="hero_pro_kit_cta"
+          >
+            {content.hero.secondaryCta}
+          </a>
+        </div>
+        <div class="trust-row">
+          {content.hero.trust.map((item: string) => (
+            <span class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-media">
+          <span class="hero-chip">{content.hero.chip}</span>
+          <img
+            src={withBase(siteConfig.heroImage)}
+            alt={content.hero.heroAlt}
+            width="1200"
+            height="900"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="floating-badge">
+          <span class="floating-badge__label">{content.hero.badgeLabel}</span>
+          <span class="floating-badge__value">
+            {content.hero.badgeValue}
+            <span>{content.hero.badgeNote}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="free-calculator">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Free calculator · No email required</span>
+          <h2>Get a usable number before you open a spreadsheet.</h2>
+          <p>
+            Pick the closest preset, adjust the inputs to match your real project,
+            and watch the metrics and breakdown update as you type. When the
+            number looks right, copy a ready-to-send summary.
+          </p>
+        </div>
+        <a class="link-arrow" href={withBase('/tools/' + mainTool.slug + '/')}>
+          Open the full calculator page →
+        </a>
+      </div>
+
+      <Calculator tool={mainTool} />
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow eyebrow--sage">Inside the ${siteConfig.productPriceUsd} workbook</span>
+        <h2>See the workbook before you buy it.</h2>
+        <p>{content.workbook.lead}</p>
+      </div>
+
+      <WorkbookPreview />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{content.pain.eyebrow}</span>
+        <h2>{content.pain.title}</h2>
+        <p>{content.pain.lead}</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card compare-card--before">
+          <span class="compare-tag">{content.pain.beforeTag}</span>
+          <h3>{content.pain.beforeTitle}</h3>
+          <p>{content.pain.beforeLead}</p>
+          <ul class="compare-list">
+            {content.pain.beforeItems.map((item: string) => (
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="compare-card compare-card--after">
+          <span class="compare-tag compare-tag--light">{content.pain.afterTag}</span>
+          <h3>{content.pain.afterTitle}</h3>
+          <p>{content.pain.afterLead}</p>
+          <ul class="compare-list">
+            {content.pain.afterItems.map((item: string) => (
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="deliverables-card">
+        <div class="deliverables-head">
+          <h3>{deliverables.head}</h3>
+          <div class="deliverables-badges">
+            {deliverables.badges.map((badge: string) => <span>{badge}</span>)}
+          </div>
+        </div>
+        <div class="deliverables-grid">
+          {deliverables.items.map((item: any) => (
+            <div class="deliverable">
+              <span class="deliverable__icon">{item.icon}</span>
+              <h4>{item.title}</h4>
+              <p>{item.description}</p>
+              <span class="deliverable__file">{item.file}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="free-tools">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">4 free micro-tools</span>
+          <h2>Real answers for the questions that come up on every project.</h2>
+          <p>
+            No sign-up, no watermark and no paywall. Use each tool on your phone or
+            laptop, then come back whenever a new job lands.
+          </p>
+        </div>
+        <a class="link-arrow" href={withBase('/guides/')}>
+          Read the field guides →
+        </a>
+      </div>
+
+      <div class="tool-matrix">
+        {tools.map((tool: any) => (
+          <a class="tool-tile" href={tool.href}>
+            <span class="tool-tile__icon" aria-hidden="true" set:html={iconSvg[tool.icon] || iconSvg.default}></span>
+            <h3>{tool.title}</h3>
+            <p>{tool.description}</p>
+            <span class="tool-tile__link">{tool.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">{pricing.eyebrow}</span>
+        <h2>{pricing.title}</h2>
+        <p>{pricing.lead}</p>
+      </div>
+
+      <div class="pricing-wrap">
+        <div class="pricing-card">
+          <span class="eyebrow eyebrow--light">{pricing.cardEyebrow}</span>
+          <h3>{pricing.cardTitle}</h3>
+          <p>{pricing.cardLead}</p>
+          <div class="pricing-price">
+            <strong>${siteConfig.productPriceUsd}</strong>
+            <span>{siteConfig.serviceOnly ? 'USD / mo\nscoped' : 'USD · one-time'}</span>
+          </div>
+          <p class="pricing-note">{pricing.note}</p>
+
+          <ul class="pricing-features">
+            {pricing.features.map((feature: string) => (
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            class="btn btn--primary btn--lg btn--block"
+            href={checkoutHref}
+            data-track-cta="home_pricing_cta"
+          >
+            {ctaLabel}
+          </a>
+
+          <div class="pricing-guarantee">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 2.9 7.9 7 9 4.1-1.1 7-4.6 7-9V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            <span>
+              {pricing.guarantee} <a href={withBase('/refund-policy/')}>Read the refund policy</a>.
+            </span>
+          </div>
+        </div>
+
+        <div class="pricing-side">
+          <div class="faq-card">
+            <div class="faq-card__head">
+              <span class="eyebrow">Buyer questions</span>
+              <h3 class="faq-card__title">Everything buyers ask before grabbing the workbook.</h3>
+            </div>
+
+            <div class="faq-list">
+              {faqs.map((faq: any, index: number) => (
+                <details class="faq-item" open={index === 0 ? true : undefined}>
+                  <summary>
+                    <span>{faq.q}</span>
+                    <span class="faq-plus" aria-hidden="true"></span>
+                  </summary>
+                  <div class="faq-answer">
+                    <p>{faq.a}</p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow eyebrow--sage">From the field desk</span>
+          <h2>Practical guides for protecting your margin.</h2>
+          <p>
+            Deep, original walkthroughs with worked numbers, copyable steps and the
+            free tools to put each method into practice.
+          </p>
+        </div>
+        <a class="link-arrow" href={withBase('/guides/')}>Browse all guides →</a>
+      </div>
+
+      {guides.length > 0 ? (
+        <div class="guide-grid">
+          {guides.map((guide) => (
+            <a class="guide-card" href={withBase(guidePath(guide))}>
+              <div class="guide-meta">
+                <span>{guide.data.category}</span>
+                <span>{formatGuideDate(guide.data.publishDate)}</span>
+                <span>{guide.data.readingTime}</span>
+              </div>
+              <h3>{guide.data.title}</h3>
+              <p>{guide.data.description}</p>
+              <span class="link-arrow">Read the guide →</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="callout">
+          <p>
+            New guides are on the way. In the meantime, try the free
+            <a href={withBase('/tools/' + mainTool.slug + '/')}> {mainTool.name}</a>
+            or explore the <a href={withBase('/pro-kit/')}>{siteConfig.productName}</a>.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <StickyOffer />
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import siteConfig from '../config/site.config.json';
+import content from '../data/content.json';
+import { withBase } from '../lib/site';
+
+interface Props {
+  ctaId?: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+}
+
+const {
+  ctaId = 'pro_kit_cta',
+  eyebrow = 'Ready to put the numbers to work?',
+  title = `Stop rebuilding the same sheet for every project.`,
+  description = `${siteConfig.productName} keeps your inputs, calculations, quote language and tracking in one calm offline workbook.`,
+} = Astro.props;
+
+const checkoutHref = withBase(siteConfig.checkoutUrl);
+const proKitHref = withBase('/pro-kit/');
+const ctaLabel = siteConfig.serviceOnly
+  ? 'Request a Scoped Quote'
+  : `Get the Pro Kit — $${siteConfig.productPriceUsd}`;
+const bullets = content.pricing.features.slice(0, 3);
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <span class="eyebrow eyebrow--light">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{description}</p>
+        <ul class="check-list check-list--light">
+          {bullets.map((item) => (
+            <li>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"></path></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="cta-band__card">
+        <span class="cta-band__kicker">{siteConfig.serviceOnly ? 'Scoped service · no auto-renew' : 'One-time purchase'}</span>
+        <div class="cta-band__price">
+          <span>$</span>{siteConfig.productPriceUsd}<small>USD</small>
+        </div>
+        <a
+          class="btn btn--primary btn--block"
+          href={checkoutHref}
+          data-track-cta={ctaId}
+        >
+          {ctaLabel}
+        </a>
+        <a class="cta-band__link" href={proKitHref}>See everything inside →</a>
+        <p>{siteConfig.serviceOnly ? 'Written scope before payment · No online checkout' : 'Instant download · Works offline · 14-day guarantee'}</p>
+      </div>
+    </div>
+  </div>
+</section>

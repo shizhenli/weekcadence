@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Calculator from '../../components/Calculator.astro';
+import ProKitCTA from '../../components/ProKitCTA.astro';
+import siteConfig from '../../config/site.config.json';
+import content from '../../data/content.json';
+import { absoluteUrl, withBase } from '../../lib/site';
+
+const tool: any = content.tools.find((item: any) => item.slug === 'weekly-capacity-calculator');
+if (!tool) {
+  throw new Error('Missing tool spec for weekly-capacity-calculator');
+}
+
+const pageUrl = absoluteUrl('/tools/' + tool.slug + '/');
+const faqs = tool.faqs;
+
+const faqSchema = faqs.map((faq: any) => ({
+  '@type': 'Question',
+  name: faq.q,
+  acceptedAnswer: { '@type': 'Answer', text: faq.a },
+}));
+
+const jsonLd: any[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: tool.name,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser',
+    url: pageUrl,
+    description: tool.seoDescription,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqSchema,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Free tools', item: absoluteUrl('/#free-tools') },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={tool.seoTitle}
+  description={tool.seoDescription}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <a href={withBase('/#free-tools')}>Free tools</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">{tool.name}</span>
+        </nav>
+        <span class="eyebrow">{tool.eyebrow}</span>
+        <h1>{tool.heroTitle}</h1>
+        <p>{tool.heroLead}</p>
+        <div class="page-hero__meta">
+          {tool.metaPills.map((pill: string, index: number) => (
+            <span class:list={['meta-pill', { 'meta-pill--warm': index === 2 }]}>{pill}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight tool-section">
+    <div class="container">
+      <Calculator tool={tool} />
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container--narrow">
+      <div class="prose prose--wide">
+        <p>{tool.intro}</p>
+
+        <h2>{tool.formulaTitle}</h2>
+        <p>{tool.formulaLead}</p>
+        <div class="formula-grid">
+          {tool.formulas.map((formula: any, index: number) => (
+            <div class="formula-box">
+              <span class="formula-box__label">{index + 1} · {formula.label}</span>
+              <code>{formula.code}</code>
+              <p>{formula.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2>Formula quick reference</h2>
+        <p>
+          Use this table as a cheat sheet when you want to check a result by hand
+          or rebuild the same logic in your own spreadsheet.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                {tool.formulaTable.head.map((head: string) => <th scope="col">{head}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {tool.formulaTable.rows.map((row: string[]) => (
+                <tr>
+                  {row.map((cell: string) => <td>{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>{tool.howToTitle}</h2>
+        <ol>
+          {tool.steps.map((step: string) => <li>{step}</li>)}
+        </ol>
+
+        {tool.notes.map((note: any) => (
+          <>
+            <h2>{note.heading}</h2>
+            <p>{note.body}</p>
+          </>
+        ))}
+      </div>
+
+      <div class="faq-card" style="margin-top: 28px;">
+        <div class="faq-card__head">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="faq-card__title">Questions about this calculator</h2>
+        </div>
+        <div class="faq-list">
+          {faqs.map((faq: any, index: number) => (
+            <details class="faq-item" open={index === 0 ? true : undefined}>
+              <summary>
+                <span>{faq.q}</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer">
+                <p>{faq.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProKitCTA
+    ctaId={`tool_${tool.slug}_pro_kit`}
+    eyebrow="Ready for the whole system?"
+    title={`Turn this ${tool.name} into your everyday workflow.`}
+    description={`${siteConfig.productName} keeps your inputs, formulas and records organized in one offline workbook built for repeated real use.`}
+  />
+</BaseLayout>

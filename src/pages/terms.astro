@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../config/site.config.json';
+import { withBase } from '../lib/site';
+
+const supportEmail = siteConfig.supportEmail;
+---
+
+<BaseLayout
+  title={`Terms of Service | ${siteConfig.brandName}`}
+  description={`Terms of Service for the ${siteConfig.brandName} website, free calculators and ${siteConfig.productName}, including license, payment, acceptable use and disclaimers.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase('/')}>Home</a>
+          <span class="breadcrumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Terms of Service</span>
+        </nav>
+        <span class="eyebrow">Legal</span>
+        <h1>Terms of Service</h1>
+        <p>
+          These terms govern your use of the {siteConfig.brandName} website, free
+          calculators and products or services. Please read them before using the
+          site or buying the Pro Kit.
+        </p>
+        <span class="policy-updated">Effective date: December 25, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="policy-wrap">
+    <div class="container">
+      <div class="policy-card">
+        <div class="prose">
+          <h2>1. Acceptance of these terms</h2>
+          <p>
+            By accessing or using {siteConfig.brandName}, you agree to these Terms of
+            Service and to our <a href={withBase('/privacy/')}>Privacy Policy</a>. If
+            you do not agree, please do not use the site or purchase the product. If
+            you use the site on behalf of a business, you confirm that you have
+            authority to agree to these terms for that business.
+          </p>
+
+          <h2>2. The website and free tools</h2>
+          <p>
+            {siteConfig.brandName} provides educational content and free
+            browser-based calculators for {siteConfig.niche}. The free tools are
+            provided for general informational and planning purposes. They run in your
+            browser and do not create a client contract, tax record or accounting
+            statement.
+          </p>
+          <p>
+            We try to keep the formulas accurate and the site available, but we do
+            not guarantee that every result is complete, current or suitable for your
+            specific project, pricing, legal or financial situation. You are
+            responsible for checking your numbers before relying on them.
+          </p>
+
+          {siteConfig.serviceOnly ? (
+            <>
+              <h2>3. Scoped services and written confirmation</h2>
+              <p>
+                Services are provided only under a written scope confirmed by email.
+                The written scope describes the deliverables, revision rounds,
+                timeline, assumptions and fee. This website does not provide an online
+                checkout, subscription or automatic charge. No payment is due before
+                you accept the written scope.
+              </p>
+              <p>
+                Changes that fall outside the confirmed scope require a revised
+                written estimate and written approval before work continues. All
+                website content, brand names, graphics, text and template designs
+                remain the property of {siteConfig.brandName} or its licensors. No
+                rights are granted except those expressly stated in the written scope
+                or these terms.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2>3. Digital products and license</h2>
+              <p>
+                The {siteConfig.productName} is a digital product consisting of
+                spreadsheet templates, starter files and PDF documents. When you buy
+                it, you receive a limited, non-exclusive, non-transferable, worldwide
+                license to download and use the files for your own business or
+                personal projects.
+              </p>
+              <p>
+                You may edit the files, use them for client quotes and keep personal
+                copies for backup. You may not sell, sublicense, share, publish,
+                redistribute or give away the template files or substantially similar
+                copies, whether free or paid, and you may not claim authorship of the
+                underlying templates. You may not use the files to create a competing
+                template product for resale.
+              </p>
+              <p>
+                All website content, brand names, graphics, text and template designs
+                remain the property of {siteConfig.brandName} or its licensors. No
+                rights are granted except those expressly stated in these terms.
+              </p>
+            </>
+          )}
+
+          <h2>4. Orders, pricing and payment</h2>
+          {siteConfig.serviceOnly ? (
+            <p>
+              Fees are quoted in United States dollars (USD) in the written scope and
+              may be paid by the method stated there. The scope in effect when you
+              accept it is the scope that applies. You are responsible for any taxes
+              that apply to your engagement and for keeping your correspondence and
+              payment records. If an agreed payment is reversed, declined or charged
+              back, we may pause or stop work.
+            </p>
+          ) : (
+            <p>
+              Prices are shown in United States dollars (USD) and may change at any
+              time. The price displayed at checkout is the price that applies to your
+              order. Checkout and payment processing are handled by Creem, our payment
+              provider and merchant of record. By completing a purchase, you also
+              agree to the payment provider’s terms and authorize the charge to your
+              chosen payment method. You are responsible for any taxes that apply to
+              your purchase.
+            </p>
+          )}
+
+          <h2>5. Delivery</h2>
+          {siteConfig.serviceOnly ? (
+            <p>
+              Scoped work is delivered according to the milestone and handoff schedule
+              in the written scope. Delivery of a digital file or document is complete
+              when it is sent to the email address or shared folder agreed in the
+              scope. It is your responsibility to provide accurate contact details
+              and timely feedback.
+            </p>
+          ) : (
+            <p>
+              After a successful purchase, the kit is delivered as an instant digital
+              download, with a confirmation sent to the email address used at
+              checkout. It is your responsibility to provide a valid email address
+              and to download and save the files. If you do not receive the files,
+              contact us and we will help. Delivery of a digital product is complete
+              when the download is made available to you.
+            </p>
+          )}
+
+          <h2>6. Refunds</h2>
+          <p>
+            Refunds are governed by our
+            <a href={withBase('/refund-policy/')}>Refund Policy</a>
+            {siteConfig.serviceOnly
+              ? ', which explains the written scope, deposit and cancellation rules and does not limit any statutory rights you have under applicable consumer law.'
+              : ', which offers a 14-day money-back guarantee and does not limit any statutory rights you have under applicable consumer law.'}
+          </p>
+
+          <h2>7. Acceptable use</h2>
+          <p>
+            You agree not to use the site or products in a way that is unlawful,
+            fraudulent or harmful. In particular, you may not copy, scrape, reproduce
+            or resell the site or templates except as permitted by these terms;
+            attempt to gain unauthorized access to the site, servers or other users’
+            information; upload or transmit viruses, malware or harmful code;
+            interfere with the security, availability or operation of the site; or
+            use the site to violate any law, regulation or third-party right.
+          </p>
+
+          <h2>8. Third-party services and links</h2>
+          <p>
+            The site relies on third-party services for hosting, fonts, analytics
+            {siteConfig.serviceOnly ? '' : ' and checkout'} and may link to third-party
+            websites. Those services are governed by their own terms and privacy
+            policies. We are not responsible for the content, availability or
+            practices of third-party services.
+          </p>
+
+          <h2>9. Disclaimers</h2>
+          <p>
+            The site, free tools, guides and products are provided on an “as is” and
+            “as available” basis to the fullest extent permitted by law. We disclaim
+            all warranties, express or implied, including implied warranties of
+            merchantability, fitness for a particular purpose and non-infringement.
+            We do not guarantee any level of profit, savings or business result.
+          </p>
+          <p>
+            {siteConfig.brandName} does not provide legal, tax, accounting, insurance
+            or other regulated professional advice. Estimates, quotes and planning
+            figures depend on your location, suppliers, contracts and circumstances.
+            Consult a qualified professional before relying on any figure or practice.
+          </p>
+
+          <h2>10. Limitation of liability</h2>
+          <p>
+            To the fullest extent permitted by law, {siteConfig.brandName} and its
+            operators will not be liable for any indirect, incidental, special,
+            consequential or punitive damages, or for loss of profits, revenue, data,
+            goodwill or business opportunity, arising out of or related to your use of
+            the site or products. Our total liability for any claim will not exceed
+            the amount you paid to us for the product giving rise to the claim, or
+            USD 19 if no purchase was made.
+          </p>
+          <p>
+            Some jurisdictions do not allow certain limitations, so some of the above
+            may not apply to you. Nothing in these terms limits liability that cannot
+            be limited by law, or your statutory consumer rights.
+          </p>
+
+          <h2>11. Indemnification</h2>
+          <p>
+            You agree to defend, indemnify and hold harmless {siteConfig.brandName} and
+            its operators from claims, damages, losses and expenses arising from your
+            misuse of the site or products, your breach of these terms or your
+            violation of any law or third-party right, to the extent permitted by
+            applicable law.
+          </p>
+
+          <h2>12. Governing law and disputes</h2>
+          <p>
+            These terms are governed by the laws applicable in the jurisdiction where
+            {siteConfig.brandName} operates, without regard to conflict-of-law rules.
+            Before starting formal proceedings, please contact us so we can try to
+            resolve the issue informally. Nothing in this section prevents you from
+            bringing a claim in a court or forum that your local consumer law allows.
+          </p>
+
+          <h2>13. Changes to these terms</h2>
+          <p>
+            We may update these terms from time to time. The version in effect when
+            you use the site or make a purchase applies. Changes will be posted on
+            this page with a new effective date, and material changes will be
+            communicated where appropriate.
+          </p>
+
+          <h2>14. Severability and entire agreement</h2>
+          <p>
+            If any part of these terms is found unenforceable, the remaining parts
+            will continue in effect. These terms, together with the Privacy Policy and
+            Refund Policy, form the entire agreement between you and
+            {siteConfig.brandName} regarding the site and products.
+          </p>
+
+          <h2>15. Contact</h2>
+          <p>
+            Questions about these terms can be sent to
+            <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. Please include
+            “Terms question” in the subject line.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

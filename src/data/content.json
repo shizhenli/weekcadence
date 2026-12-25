@@ -1,0 +1,1912 @@
+{
+  "slug": "weekcadence",
+  "siteId": "G14-weekcadence",
+  "brandName": "WeekCadence",
+  "designVariant": "studio-calm",
+  "tagline": "Realistic Weekly Planning & Review Worksheets",
+  "siteUrl": "https://weekcadence.github.io",
+  "basePath": "",
+  "ga4MeasurementId": "",
+  "priceUsd": 19,
+  "checkoutUrl": "https://www.creem.io/payment/prod_4sMNOd9EPsCaPTIhbg7Adr",
+  "supportEmail": "lshizhen56@gmail.com",
+  "productName": "Weekly Planning & Review Kit",
+  "productShortName": "Weekly Planning Kit",
+  "serviceOnly": false,
+  "niche": "Professionals building a calm realistic weekly schedule",
+  "hero": {
+    "eyebrow": "Realistic weekly planning and review for busy professionals",
+    "titleHtml": "Plan the week you can actually finish — <em>then review it without flinching.</em>",
+    "lead": "WeekCadence turns meeting load, deep-work capacity and priority lists into a calm weekly plan with buffer built in. Use the four free calculators to size the week, then keep the plan, meeting audit and Sunday review in one offline kit.",
+    "primaryCta": "Try the free capacity calculator",
+    "secondaryCta": "Get the $19 weekly kit",
+    "trust": [
+      "Free calculators, no sign-up",
+      "Built for a normal working week",
+      "Workbook works offline"
+    ],
+    "chip": "For professionals who plan a real week",
+    "badgeLabel": "Sample week",
+    "badgeValue": "21.3 h",
+    "badgeNote": "deep work protected · 4 focus days",
+    "heroAlt": "A calm weekly plan, meeting notes and a Sunday review worksheet on a desk"
+  },
+  "seo": {
+    "homeTitle": "Realistic Weekly Planning & Review Calculators | WeekCadence",
+    "homeDescription": "Free weekly planning calculators: size deep-work capacity, check meeting overload, balance priorities and score your weekly review — plus a $19 offline Weekly Planning & Review Kit.",
+    "proKitTitle": "WeekCadence Weekly Planning & Review Kit — $19 Offline Worksheet Set",
+    "proKitDescription": "Plan a realistic week with four linked worksheets: deep-work capacity, meeting audit, 3-3-3 priority balance and a Sunday review scorecard. One-time $19, works offline.",
+    "guidesTitle": "Weekly Capacity, Meeting Load & Review Guides | WeekCadence",
+    "guidesDescription": "Practical guides for professionals who want a calmer week: calculate deep-work capacity, audit meeting load, balance priorities and run a weekly review that changes the next week."
+  },
+  "pain": {
+    "eyebrow": "A calmer way to plan Monday",
+    "title": "From “the week filled itself” to a plan with room to finish.",
+    "lead": "Most weekly plans fail before Tuesday because they treat a 40-hour week as 40 hours of deep work. Meetings, admin, messages and recovery time are real, and ignoring them turns every plan into a list of things you owe yourself. WeekCadence starts with the hours that are actually available, then adds priorities and a review.",
+    "beforeTag": "Before WeekCadence",
+    "beforeTitle": "Full calendar, long list, no buffer.",
+    "beforeLead": "The week is planned by wishful thinking: five big goals, back-to-back calls and no time for the small work that keeps everything moving. By Friday the list is longer than it was on Monday and the review is a vague feeling of being behind.",
+    "beforeItems": [
+      "Deep work scheduled into gaps that meetings later consume.",
+      "No buffer for messages, follow-ups, handoffs and overruns.",
+      "Priority lists built by urgency instead of what actually matters.",
+      "Weekly reviews that record tasks instead of what to change next week."
+    ],
+    "afterTag": "With WeekCadence",
+    "afterTitle": "Capacity first, priorities second, review always.",
+    "afterLead": "You calculate the deep hours a real week contains, protect a buffer, balance must-do work against nice-to-do ideas and close the week with a score that changes the next plan.",
+    "afterItems": [
+      "A realistic deep-work capacity number instead of an optimistic calendar.",
+      "A meeting audit that exposes back-to-back recovery time and fragmented focus.",
+      "A 3-3-3 priority balance that keeps must-do work inside available capacity.",
+      "A Sunday review score that turns the week into one concrete adjustment."
+    ]
+  },
+  "deliverables": {
+    "head": "What lands in your inbox after checkout",
+    "badges": [
+      "0 monthly fees",
+      "Offline-ready",
+      "Lifetime access"
+    ],
+    "items": [
+      {
+        "icon": "XLSX",
+        "title": "Weekly Planning & Review Workbook",
+        "description": "Four linked worksheets: Weekly Plan, Capacity Map, Meeting Audit and Sunday Review.",
+        "file": ".xlsx"
+      },
+      {
+        "icon": "PDF",
+        "title": "Weekly Plan & Review Worksheet Pack",
+        "description": "Printable weekly plan, priority balance sheet and Sunday review pages for a paper or tablet workflow.",
+        "file": ".pdf"
+      },
+      {
+        "icon": "PDF",
+        "title": "Meeting Audit & Buffer Card",
+        "description": "A one-page reference for meeting load, recovery time, focus-block targets and buffer math.",
+        "file": "PDF"
+      },
+      {
+        "icon": "CSV",
+        "title": "Priority & Meeting Starter",
+        "description": "Editable rows for priority buckets, meeting names, minutes, required status and buffer notes.",
+        "file": ".csv"
+      }
+    ]
+  },
+  "workbook": {
+    "eyebrow": "Workbook preview",
+    "title": "See the weekly workbook before you buy it.",
+    "lead": "Click through the four worksheets. This is the same formula-linked structure you get in the Weekly Planning & Review Kit — built for a normal working week with meetings, admin and a finite amount of focus.",
+    "sideEyebrow": "Workbook preview",
+    "sideTitle": "A calm command center for the week.",
+    "sideLead": "Set the capacity first, place the top three priorities, audit the meetings and close the week with a review that feeds the next plan.",
+    "stats": [
+      {
+        "value": "4",
+        "label": "linked worksheets in one .xlsx file"
+      },
+      {
+        "value": "0",
+        "label": "monthly fees or subscriptions"
+      }
+    ],
+    "caption": "Also included: a printable worksheet pack, a meeting audit and buffer card and an editable priority and meeting starter CSV.",
+    "imageAlt": "Illustrated preview of the WeekCadence weekly plan, capacity map, meeting audit and review workbook tabs",
+    "tabs": [
+      {
+        "key": "plan",
+        "label": "Weekly Plan",
+        "sheetTitle": "Weekly_Plan.xlsx · Week of 14 December",
+        "columns": [
+          "Day",
+          "Top 3",
+          "Deep hours",
+          "Meetings",
+          "Buffer"
+        ],
+        "numericCols": [
+          2,
+          3
+        ],
+        "rows": [
+          [
+            "Mon",
+            "Proposal draft",
+            "2.0",
+            "2",
+            "30 min"
+          ],
+          [
+            "Tue",
+            "Client review prep",
+            "1.5",
+            "3",
+            "45 min"
+          ],
+          [
+            "Wed",
+            "Financial model",
+            "2.0",
+            "1",
+            "30 min"
+          ],
+          [
+            "Thu",
+            "Team handoff",
+            "1.5",
+            "2",
+            "30 min"
+          ]
+        ],
+        "highlight": [
+          "4-day view",
+          "7.0 h deep",
+          "8 meetings",
+          "2.25 h buffer",
+          "On plan"
+        ],
+        "footer": "Deep hours are planned after meetings, admin and buffer are removed from the working week.",
+        "pill": "7.0 h deep work"
+      },
+      {
+        "key": "capacity",
+        "label": "Capacity Map",
+        "sheetTitle": "Capacity_Map.xlsx · Planned vs actual",
+        "columns": [
+          "Bucket",
+          "Planned h",
+          "Actual h",
+          "Variance",
+          "Note"
+        ],
+        "numericCols": [
+          1,
+          2,
+          3
+        ],
+        "rows": [
+          [
+            "Deep work",
+            "21.3",
+            "18.5",
+            "−2.8",
+            "Two meetings moved"
+          ],
+          [
+            "Meetings",
+            "9.0",
+            "11.5",
+            "2.5",
+            "Urgent client call"
+          ],
+          [
+            "Admin",
+            "6.0",
+            "6.0",
+            "0.0",
+            "On plan"
+          ],
+          [
+            "Buffer",
+            "3.8",
+            "1.0",
+            "−2.8",
+            "Need to protect"
+          ]
+        ],
+        "highlight": [
+          "Week total",
+          "40.0 h",
+          "37.0 h",
+          "−3.0 h",
+          "Adjust Friday"
+        ],
+        "footer": "Variance shows which bucket absorbed the surprise meeting and what to protect next week.",
+        "pill": "18.5 h deep actual"
+      },
+      {
+        "key": "meetings",
+        "label": "Meeting Audit",
+        "sheetTitle": "Meeting_Audit.xlsx · Weekly meeting load",
+        "columns": [
+          "Meeting",
+          "Minutes",
+          "Required?",
+          "Owner",
+          "Buffer"
+        ],
+        "numericCols": [
+          1
+        ],
+        "rows": [
+          [
+            "Client check-in",
+            "30",
+            "Yes",
+            "Client lead",
+            "15 min"
+          ],
+          [
+            "Team stand-up",
+            "15",
+            "Yes",
+            "Team lead",
+            "None"
+          ],
+          [
+            "Internal status",
+            "45",
+            "No",
+            "PM",
+            "15 min"
+          ],
+          [
+            "Planning review",
+            "60",
+            "Yes",
+            "Director",
+            "15 min"
+          ]
+        ],
+        "highlight": [
+          "4 shown",
+          "150 min",
+          "3 required",
+          "1 challenge",
+          "45 min buffer"
+        ],
+        "footer": "Mark meetings as required only when the work cannot move forward without you in the room.",
+        "pill": "150 min audited"
+      },
+      {
+        "key": "review",
+        "label": "Sunday Review",
+        "sheetTitle": "Sunday_Review.xlsx · Week 51 scorecard",
+        "columns": [
+          "Metric",
+          "Planned",
+          "Actual",
+          "Score",
+          "Next week"
+        ],
+        "numericCols": [
+          1,
+          2,
+          3
+        ],
+        "rows": [
+          [
+            "Priorities completed",
+            "5",
+            "4",
+            "71",
+            "Cut to four"
+          ],
+          [
+            "Deep hours",
+            "16.0",
+            "13.0",
+            "71",
+            "Block Tuesday"
+          ],
+          [
+            "Energy average",
+            "7.0",
+            "6.5",
+            "65",
+            "Walk at lunch"
+          ],
+          [
+            "Distractions logged",
+            "4",
+            "6",
+            "56",
+            "Phone in drawer"
+          ]
+        ],
+        "highlight": [
+          "Review score",
+          "71",
+          "Solid week",
+          "1 change",
+          "Protect Tuesday"
+        ],
+        "footer": "The review ends with one concrete change for next week, not a list of guilt.",
+        "pill": "71 / 100 review"
+      }
+    ]
+  },
+  "homeFaqs": [
+    {
+      "q": "Will this work if my weeks are different every week?",
+      "a": "Yes. The kit is built for weeks that vary: you recalculate capacity each Friday or Sunday with the meetings already on the calendar, then plan deep work inside what remains. The formulas are editable, so the workbook follows your real schedule rather than a fixed template week."
+    },
+    {
+      "q": "Is WeekCadence a subscription or a one-time purchase?",
+      "a": "It is a one-time purchase of $19. There are no monthly fees, per-week charges or renewals. The free calculators stay free, and the workbook and printable worksheets are yours to keep and use offline."
+    },
+    {
+      "q": "Do I need Excel, Notion or a special planner?",
+      "a": "No. The workbook is a standard .xlsx file that opens in Microsoft Excel, Google Sheets, LibreOffice Calc and Apple Numbers. The printable pack is PDF, and the starter list is plain .csv. No macros, add-ins or subscriptions are required."
+    },
+    {
+      "q": "What is the 3-3-3 priority balance?",
+      "a": "It is a simple weekly structure: three must-do outcomes, three supporting tasks and three nice-to-have ideas, held against the deep-work capacity that is actually available. The balancer shows the committed hours, the load percentage and how much to cut before the week starts."
+    },
+    {
+      "q": "How do I receive the files and what if I get stuck?",
+      "a": "Files are delivered as an instant digital download after checkout. If something does not open or you are unsure how to set your working hours or meeting load, email support and we will help you get the kit running."
+    }
+  ],
+  "pricing": {
+    "eyebrow": "Simple pricing",
+    "title": "One small purchase. A calmer way to plan the week.",
+    "lead": "Start with the free calculators. When you are ready to stop rebuilding a weekly spreadsheet, the kit is $19 once — and it is yours to keep.",
+    "cardEyebrow": "WeekCadence Weekly Planning & Review Kit",
+    "cardTitle": "Capacity, priorities, meetings and review in one offline workbook.",
+    "cardLead": "A complete weekly planning system for professionals: deep-work capacity, meeting audit, 3-3-3 priority balance and a Sunday review scorecard.",
+    "note": "No subscription. No per-week fees. Works offline.",
+    "features": [
+      "4-tab Weekly Planning & Review Workbook (.xlsx)",
+      "Printable weekly plan, priority balance and review pages (PDF)",
+      "Meeting audit and buffer reference card",
+      "Priority & meeting starter list (.csv) with editable buckets",
+      "Capacity map with planned versus actual variance",
+      "Lifetime access, offline use and no monthly fees"
+    ],
+    "cta": "Get the Weekly Kit — $19",
+    "guarantee": "14-day money-back guarantee. If the kit does not fit your planning routine, email us within 14 days."
+  },
+  "proKit": {
+    "breadcrumb": "Weekly Planning & Review Kit",
+    "heroEyebrow": "WeekCadence Weekly Planning & Review Kit",
+    "heroTitle": "Give the week a realistic shape before Monday arrives.",
+    "heroLead": "Stop planning as if meetings did not exist. Get one offline workbook that calculates deep-work capacity, audits meeting load, balances priorities and closes the week with a review you can act on.",
+    "pills": [
+      "Works offline",
+      "Excel, Sheets & Numbers",
+      "Instant download"
+    ],
+    "note": "No monthly fees. No per-week charges. 14-day money-back guarantee.",
+    "cta": "Get the Weekly Kit — $19",
+    "previewBtn": "Preview the workbook",
+    "previewEyebrow": "Click through the real worksheets",
+    "previewTitle": "See exactly what you are buying.",
+    "previewLead": "Four connected worksheets do the heavy lifting: a weekly plan, capacity map, meeting audit and Sunday review scorecard.",
+    "stepsEyebrow": "How it works",
+    "stepsTitle": "Three steps from an overloaded calendar to a plan with buffer.",
+    "stepsLead": "Recalculate capacity once a week, place priorities inside the real hours, then review the variance on Sunday and change one thing.",
+    "steps": [
+      {
+        "title": "Measure the week you actually have",
+        "description": "Enter working hours, meetings and admin, then choose the buffer you want to protect. The workbook shows the deep hours and focus blocks that remain."
+      },
+      {
+        "title": "Place the 3-3-3 priorities inside capacity",
+        "description": "List three must-do outcomes, three supporting tasks and three nice-to-haves. Compare the committed hours with usable deep work and cut before Monday."
+      },
+      {
+        "title": "Review variance and change one thing",
+        "description": "At the end of the week, compare planned and actual deep time, energy and distractions. Write one adjustment that changes next week's plan."
+      }
+    ],
+    "deliverablesEyebrow": "Your download at a glance",
+    "deliverablesTitle": "Everything included in the $19 weekly kit.",
+    "deliverablesLead": "Instant digital delivery, no subscription and no special software. Open the workbook on your laptop, print the review pages if you prefer paper and reuse the formulas every week.",
+    "compareEyebrow": "Free tools vs Pro Kit",
+    "compareTitle": "Free calculators size one week. The kit keeps the habit.",
+    "compareLead": "The free web calculators stay free. The kit is for professionals who want one place to plan capacity, audit meetings, balance priorities and review the week without rebuilding the sheet every Monday.",
+    "compareHead": [
+      "What you need",
+      "Free web tools",
+      "Pro Kit · $19"
+    ],
+    "compareRows": [
+      [
+        "Deep-work capacity",
+        "Calculate one week of available focus hours",
+        "Weekly Plan and Capacity Map tabs with planned versus actual"
+      ],
+      [
+        "Meeting load",
+        "Check one meeting load scenario",
+        "Meeting Audit tab with minutes, required status, owner and buffer"
+      ],
+      [
+        "Priority balance",
+        "Balance one set of 3-3-3 priorities",
+        "Priority section with must, should and nice hours against usable capacity"
+      ],
+      [
+        "Weekly review",
+        "Score one week at a time",
+        "Sunday Review tab with completion, deep work, energy and distractions"
+      ],
+      [
+        "Variance record",
+        "Not included",
+        "Capacity Map with planned, actual and variance by bucket"
+      ],
+      [
+        "Printable pages",
+        "Not included",
+        "Weekly plan, priority and review worksheets in a PDF pack"
+      ],
+      [
+        "Price",
+        "$0, forever",
+        "$19 one-time, no subscription"
+      ]
+    ],
+    "faqEyebrow": "Kit questions",
+    "faqTitle": "A few things planners ask before checkout.",
+    "faqs": [
+      {
+        "q": "Which spreadsheet apps will open the workbook?",
+        "a": "The workbook is a standard .xlsx file that opens in Microsoft Excel, Google Sheets, LibreOffice Calc and Apple Numbers. The printable worksheets are PDFs, and the starter list is a plain .csv. No macros or add-ins are required."
+      },
+      {
+        "q": "How long does the weekly setup take?",
+        "a": "The first setup takes about fifteen minutes because you enter your normal meeting load and working hours. After that, a weekly plan takes five to ten minutes: update the calendar changes, recalculate capacity, place the top priorities and protect the buffer."
+      },
+      {
+        "q": "What if I do not work a standard 40-hour week?",
+        "a": "Change the working hours field to your real week, whether that is 32, 37 or 45 hours. The formulas use whatever you enter and treat meetings, admin and buffer as deductions from that number."
+      },
+      {
+        "q": "How is the review score calculated?",
+        "a": "The score combines priority completion, deep-work completion, average energy and a distraction score, then subtracts a penalty for carryover tasks. It is designed to reveal patterns, not to grade you; the useful part is the one change you write for next week."
+      },
+      {
+        "q": "How is the kit delivered?",
+        "a": "Files are delivered as an instant digital download after checkout. If something does not open or you need help setting up your capacity numbers, email support and we will help you get the kit running."
+      }
+    ],
+    "buyTitle": "Get the WeekCadence Weekly Planning & Review Kit",
+    "buyLead": "Everything you need to plan a realistic week, audit meeting load, balance priorities and review the result — without a monthly subscription or a pile of half-built spreadsheets.",
+    "buyBullets": [
+      "4-tab weekly plan, capacity, meeting audit and review workbook (.xlsx)",
+      "Printable weekly plan, priority and review worksheets (PDF)",
+      "Priority & meeting starter (.csv) plus a meeting audit reference card",
+      "Works offline, keeps forever, no monthly fees",
+      "14-day money-back guarantee"
+    ],
+    "buyKicker": "One-time payment",
+    "buyMicro": "Instant download · 4 files · Works offline"
+  },
+  "tools": [
+    {
+      "slug": "weekly-capacity-calculator",
+      "name": "Realistic Weekly Deep-Work Capacity Calculator",
+      "navLabel": "Capacity Calculator",
+      "navHint": "Deep hours and focus blocks",
+      "cardTitle": "Realistic Weekly Deep-Work Capacity Calculator",
+      "cardDescription": "Remove meetings, admin and buffer from your working week to see the deep-work hours and focus blocks that actually remain.",
+      "cardCta": "Size the week",
+      "icon": "clock",
+      "seoTitle": "Realistic Weekly Deep-Work Capacity Calculator (Free) | WeekCadence",
+      "seoDescription": "Free weekly capacity calculator: enter working hours, meeting hours, admin hours, buffer percentage and focus block length to see deep-work hours, blocks and focus time per day.",
+      "eyebrow": "Free weekly planning tool",
+      "heroTitle": "Realistic Weekly Deep-Work Capacity Calculator",
+      "heroLead": "Find the focus hours your week really has before you plan a single priority.",
+      "metaPills": [
+        "No sign-up",
+        "Capacity + buffer",
+        "Works on mobile"
+      ],
+      "intro": "A 40-hour week is not 40 hours of deep work. Meetings, admin, messages and recovery time take a real share, and a plan that ignores them becomes a list of missed commitments. This calculator subtracts the known loads, protects a buffer and converts what remains into deep-work hours, focus blocks and focus time per day.",
+      "formulaTitle": "How weekly deep-work capacity is calculated",
+      "formulaLead": "The model starts with working hours, removes meetings and admin, takes a buffer percentage from what remains and converts the result into 45, 60, 90 or 120-minute focus blocks.",
+      "formulas": [
+        {
+          "label": "Available hours",
+          "code": "Working hours − Meeting hours − Admin hours",
+          "note": "Admin includes email, expenses, scheduling and short follow-ups that are not project work."
+        },
+        {
+          "label": "Buffer hours",
+          "code": "Available hours × Buffer % ÷ 100",
+          "note": "A 15% buffer absorbs overruns, urgent replies and handoffs."
+        },
+        {
+          "label": "Deep-work hours",
+          "code": "Available hours − Buffer hours",
+          "note": "This is the number to compare with priority hours, not the 40-hour total."
+        },
+        {
+          "label": "Focus blocks",
+          "code": "Deep-work hours × 60 ÷ Block minutes",
+          "note": "A 90-minute block fits deep work better than three 20-minute gaps."
+        }
+      ],
+      "formulaTable": {
+        "head": [
+          "What you need",
+          "Formula",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Available hours",
+            "40 − 9 meetings − 6 admin",
+            "25.0 h"
+          ],
+          [
+            "Buffer",
+            "25.0 × 15%",
+            "3.75 h"
+          ],
+          [
+            "Deep-work hours",
+            "25.0 − 3.75",
+            "21.25 h"
+          ],
+          [
+            "90-minute blocks",
+            "21.25 × 60 ÷ 90",
+            "14.2 blocks"
+          ],
+          [
+            "Focus per day",
+            "21.25 ÷ 4 focus days",
+            "5.3 h"
+          ],
+          [
+            "Meeting share",
+            "9 ÷ 40",
+            "22.5%"
+          ],
+          [
+            "Admin share",
+            "6 ÷ 40",
+            "15.0%"
+          ],
+          [
+            "Buffer share",
+            "3.75 ÷ 40",
+            "9.4%"
+          ]
+        ]
+      },
+      "howToTitle": "How to calculate a week you can finish",
+      "steps": [
+        "Enter your real working hours for the week, not the hours you wish you worked. A part-time week or a short Friday belongs in the first field.",
+        "Count the hours already booked for meetings, including recurring stand-ups and one-off calls.",
+        "Estimate admin time from last week: email, scheduling, expenses, quick questions and internal messages.",
+        "Choose a buffer between 10% and 20% of available hours. A small buffer is better than none, especially in weeks with client deadlines.",
+        "Compare the deep-work result with the hours your top priorities need. If the priorities do not fit, cut scope before Monday."
+      ],
+      "notes": [
+        {
+          "heading": "Why a 40-hour week is not 40 deep hours",
+          "body": "Most knowledge work weeks contain a mix of collaboration, coordination and focus. If nine hours are meetings and six are admin, only 25 hours remain before any buffer. Taking a 15% buffer leaves about 21 deep hours across the week. That number is still substantial, but it is not 40, and plans built on the wrong number fail by Wednesday. Writing the real number on the plan makes the trade-off visible."
+        },
+        {
+          "heading": "Protect the buffer explicitly",
+          "body": "A buffer that is not scheduled becomes a pile of unplanned work. Put the buffer on the calendar as a block, even if it is only thirty minutes at the end of the day. When a meeting overruns or a message needs a real answer, it comes out of the buffer rather than out of deep work. If the buffer is empty by Wednesday, that is a signal to move a meeting or lower the week's scope."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How many deep-work hours should a week contain?",
+          "a": "There is no universal number. A 40-hour week with nine hours of meetings, six hours of admin and a 15% buffer leaves about 21 hours. A meeting-heavy week can leave 14 or fewer. What matters is comparing the real number with the hours your priorities need before you commit."
+        },
+        {
+          "q": "Should I count email as admin or deep work?",
+          "a": "Count routine email and messaging as admin. If a specific writing task needs concentration, such as a proposal or report, count that as deep work and separate it from inbox time."
+        },
+        {
+          "q": "What buffer percentage is realistic?",
+          "a": "Most weeks work with 10–20% of available hours. Use the higher end when client deadlines, handoffs or lots of meetings create interruptions. If the buffer is routinely consumed by Wednesday, the plan has too little slack or too many meetings."
+        }
+      ],
+      "calc": {
+        "title": "Realistic Weekly Deep-Work Capacity Calculator",
+        "subtitle": "Working hours, meetings and admin to deep-work hours and focus blocks.",
+        "kicker": "Weekly capacity",
+        "note": "Use last week's real meeting and admin loads. The result is the focus time your week can actually hold.",
+        "presets": [
+          {
+            "key": "standard-week",
+            "label": "Standard 40-hour week",
+            "values": {
+              "workHours": 40,
+              "meetingHours": 9,
+              "adminHours": 6,
+              "bufferPct": 15,
+              "blockMinutes": "90",
+              "focusDays": 4
+            }
+          },
+          {
+            "key": "meeting-heavy",
+            "label": "Meeting-heavy week",
+            "values": {
+              "workHours": 40,
+              "meetingHours": 16,
+              "adminHours": 7,
+              "bufferPct": 15,
+              "blockMinutes": "60",
+              "focusDays": 4
+            }
+          },
+          {
+            "key": "four-day-focus",
+            "label": "Four-day week",
+            "values": {
+              "workHours": 32,
+              "meetingHours": 5,
+              "adminHours": 4,
+              "bufferPct": 20,
+              "blockMinutes": "120",
+              "focusDays": 4
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "workHours",
+            "label": "Working hours",
+            "type": "number",
+            "default": 40,
+            "min": 1,
+            "max": 80,
+            "step": 1,
+            "unit": "h"
+          },
+          {
+            "key": "meetingHours",
+            "label": "Meeting hours",
+            "type": "number",
+            "default": 9,
+            "min": 0,
+            "max": 60,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "adminHours",
+            "label": "Admin hours",
+            "type": "number",
+            "default": 6,
+            "min": 0,
+            "max": 60,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "bufferPct",
+            "label": "Buffer",
+            "type": "range",
+            "default": 15,
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "%"
+          },
+          {
+            "key": "blockMinutes",
+            "label": "Focus block length",
+            "type": "select",
+            "default": "90",
+            "options": [
+              {
+                "value": "45",
+                "label": "45 minutes"
+              },
+              {
+                "value": "60",
+                "label": "60 minutes"
+              },
+              {
+                "value": "90",
+                "label": "90 minutes"
+              },
+              {
+                "value": "120",
+                "label": "120 minutes"
+              }
+            ]
+          },
+          {
+            "key": "focusDays",
+            "label": "Focus days per week",
+            "type": "number",
+            "default": 4,
+            "min": 1,
+            "max": 7,
+            "step": 1
+          }
+        ],
+        "compute": "var work=Math.max(1,Number(v.workHours));var meetings=Math.max(0,Number(v.meetingHours));var admin=Math.max(0,Number(v.adminHours));var bufferPct=Math.min(60,Math.max(0,Number(v.bufferPct)));var block=Math.max(15,Number(v.blockMinutes));var focusDays=Math.max(1,Math.round(Number(v.focusDays)));var available=Math.max(0,work-meetings-admin);var buffer=available*bufferPct/100;var deep=available-buffer;var blocks=deep*60/block;var focusPerDay=deep/focusDays;var meetingPct=work>0?meetings/work*100:0;var adminPct=work>0?admin/work*100:0;var bufferShare=work>0?buffer/work*100:0;return {deepHours:deep,blocksPerWeek:blocks,focusPerDay:focusPerDay,meetingPct:meetingPct,availableHours:available,bufferHours:buffer,adminHours:admin,meetingHours:meetings,adminPct:adminPct,bufferShare:bufferShare};",
+        "results": [
+          {
+            "key": "deepHours",
+            "label": "Deep-work hours",
+            "format": "number",
+            "digits": 1,
+            "sub": "After meetings, admin and buffer"
+          },
+          {
+            "key": "blocksPerWeek",
+            "label": "Focus blocks per week",
+            "format": "number",
+            "digits": 1,
+            "sub": "Deep hours divided by block length"
+          },
+          {
+            "key": "focusPerDay",
+            "label": "Focus hours per focus day",
+            "format": "number",
+            "digits": 1,
+            "sub": "Spread across your focus days"
+          },
+          {
+            "key": "meetingPct",
+            "label": "Meeting share",
+            "format": "percent",
+            "digits": 1,
+            "sub": "Meeting hours ÷ working hours"
+          }
+        ],
+        "breakdown": [
+          {
+            "key": "availableHours",
+            "label": "Available hours",
+            "format": "number",
+            "digits": 1
+          },
+          {
+            "key": "bufferHours",
+            "label": "Buffer hours",
+            "format": "number",
+            "digits": 2
+          },
+          {
+            "key": "adminHours",
+            "label": "Admin hours",
+            "format": "number",
+            "digits": 1
+          },
+          {
+            "key": "meetingHours",
+            "label": "Meeting hours",
+            "format": "number",
+            "digits": 1
+          },
+          {
+            "key": "adminPct",
+            "label": "Admin share",
+            "format": "percent",
+            "digits": 1
+          },
+          {
+            "key": "bufferShare",
+            "label": "Buffer share of week",
+            "format": "percent",
+            "digits": 1
+          }
+        ],
+        "tips": [
+          {
+            "when": "(v.meetingHours + v.adminHours) > v.workHours * 0.5",
+            "level": "info",
+            "text": "Meetings and admin take more than half the working week. Protect one or two focus blocks early and keep the week's priority list short."
+          },
+          {
+            "when": "v.bufferPct < 10",
+            "level": "warn",
+            "text": "A buffer below 10% leaves almost no room for overruns. Schedule at least thirty minutes a day for the work that arrives unplanned."
+          },
+          {
+            "when": "m.deepHours < 12",
+            "level": "warn",
+            "text": "Less than 12 deep-work hours is a tight week. Move or decline a meeting, or cut the scope of the top priorities."
+          },
+          {
+            "when": "m.deepHours > 0",
+            "level": "ok",
+            "text": "Plan priorities against deep-work hours, not total working hours. Total hours include the meetings you just subtracted."
+          }
+        ],
+        "copy": {
+          "title": "WEEKCADENCE — WEEKLY CAPACITY",
+          "lines": [
+            "Work week: {workHours} h · meetings: {meetingHours} h · admin: {adminHours} h · buffer: {bufferPct}%",
+            "Available hours: {availableHours} h · buffer: {bufferHours} h · deep-work hours: {deepHours} h",
+            "Focus blocks of {blockMinutes} minutes: {blocksPerWeek} · focus hours per day across {focusDays} days: {focusPerDay}",
+            "Meeting share: {meetingPct} · admin share: {adminPct}"
+          ],
+          "footer": "Plan next week's priorities against deep-work hours, not total working hours."
+        }
+      }
+    },
+    {
+      "slug": "meeting-overload-checker",
+      "name": "Meeting Load & Buffer Margin Checker",
+      "navLabel": "Meeting Load Checker",
+      "navHint": "Meeting load and focus gaps",
+      "cardTitle": "Meeting Load & Buffer Margin Checker",
+      "cardDescription": "Check meeting hours, back-to-back recovery time, free hours, buffer margin and the gap between your longest focus block and target.",
+      "cardCta": "Check meeting load",
+      "icon": "calendar",
+      "seoTitle": "Meeting Load & Buffer Margin Checker (Free) | WeekCadence",
+      "seoDescription": "Free meeting overload calculator: enter working hours, meeting count and length, back-to-back pairs, recovery minutes and target focus block to see meeting share, free hours and buffer margin.",
+      "eyebrow": "Free meeting audit tool",
+      "heroTitle": "Meeting Load & Buffer Margin Checker",
+      "heroLead": "See how much of the week meetings take, how much focus time they fragment and whether the buffer is still intact.",
+      "metaPills": [
+        "No sign-up",
+        "Meetings + recovery",
+        "Works on mobile"
+      ],
+      "intro": "Meetings do more damage than their clock time. A two-hour block of four thirty-minute calls also removes the short gaps between them, because nobody starts deep work in a ten-minute window. This checker adds meeting hours, back-to-back recovery time and a minimum buffer, then shows the free hours, buffer margin and focus-block gap that remain.",
+      "formulaTitle": "How meeting overload is checked",
+      "formulaLead": "Meeting hours come from meeting count and average length. Back-to-back pairs add recovery time, and the remaining free hours are compared with a minimum buffer and a target focus block.",
+      "formulas": [
+        {
+          "label": "Meeting hours",
+          "code": "Meeting count × Average minutes ÷ 60",
+          "note": "Include recurring meetings and one-off calls already on the calendar."
+        },
+        {
+          "label": "Back-to-back recovery",
+          "code": "Back-to-back pairs × Recovery minutes ÷ 60",
+          "note": "Two adjacent calls need a buffer between them for notes, follow-ups and a glass of water."
+        },
+        {
+          "label": "Free hours",
+          "code": "Working hours − Meeting hours − Back-to-back recovery",
+          "note": "This is time not committed to meetings, before any deep-work plan."
+        },
+        {
+          "label": "Buffer margin",
+          "code": "Free hours ÷ Working hours × 100 − Minimum buffer %",
+          "note": "A positive margin means free time is above your minimum buffer; a negative margin means meetings have consumed it."
+        }
+      ],
+      "formulaTable": {
+        "head": [
+          "What you need",
+          "Formula",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Meeting hours",
+            "7 × 50 ÷ 60",
+            "5.83 h"
+          ],
+          [
+            "Meeting share",
+            "5.83 ÷ 40",
+            "14.6%"
+          ],
+          [
+            "Back-to-back recovery",
+            "2 × 15 ÷ 60",
+            "0.50 h"
+          ],
+          [
+            "Free hours",
+            "40 − 5.83 − 0.50",
+            "33.67 h"
+          ],
+          [
+            "Free share",
+            "33.67 ÷ 40",
+            "84.2%"
+          ],
+          [
+            "Buffer margin",
+            "84.2% − 20% minimum",
+            "64.2 points"
+          ],
+          [
+            "Focus gap",
+            "90 target − 75 longest block",
+            "15 min"
+          ],
+          [
+            "Longest block",
+            "Current calendar",
+            "75 min"
+          ]
+        ]
+      },
+      "howToTitle": "How to audit meeting load before planning the week",
+      "steps": [
+        "Enter working hours and count every meeting on the calendar, including optional or recurring ones you normally attend.",
+        "Enter the average meeting length in minutes. If the mix is wide, use the total meeting minutes divided by the count.",
+        "Count back-to-back pairs: each pair of adjacent meetings needs a recovery gap for notes and follow-up.",
+        "Set a minimum buffer percentage you want free of meetings, usually 20–25% of the working week.",
+        "Compare your longest focus block with the target block you need for deep work. A 45-minute longest block is not enough for a 90-minute writing task."
+      ],
+      "notes": [
+        {
+          "heading": "Back-to-back meetings cost more than their minutes",
+          "body": "A pair of thirty-minute calls with no gap takes an hour on the calendar but removes more than an hour of usable work. The first call runs over, the second starts with a context switch, and the notes from both get pushed to the end of the day. Counting a recovery allowance for each adjacent pair makes the real cost visible before the week is planned."
+        },
+        {
+          "heading": "Longest focus block is a separate metric",
+          "body": "Free hours can look generous while the longest uninterrupted block is only forty-five minutes. Deep work needs a run long enough to get into the problem, often sixty to ninety minutes. If the longest block is short, the fix is calendar design, not more hours: cluster meetings on two days, protect a morning or move one recurring call."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What counts as a back-to-back pair?",
+          "a": "Any two meetings that touch on the calendar with no gap between them, or with less than the recovery time you need. A fifteen-minute gap is not enough if you need to write notes and prepare for the next call."
+        },
+        {
+          "q": "What is a healthy meeting share of the week?",
+          "a": "It depends on the role, but many individual contributors do their best focus work when meetings stay under about 25–30% of working hours. Managers may run higher. What matters is whether the free hours left are long enough for the work."
+        },
+        {
+          "q": "How do I create longer focus blocks?",
+          "a": "Cluster meetings onto two or three days, decline or delegate optional recurring calls and protect one morning or afternoon per week with no meetings. Move the longest block earlier in the day if possible; it is easier to defend."
+        }
+      ],
+      "calc": {
+        "title": "Meeting Load & Buffer Margin Checker",
+        "subtitle": "Meeting count, length and recovery to free hours and buffer margin.",
+        "kicker": "Meeting load",
+        "note": "Count adjacent meetings as back-to-back pairs. A buffer margin below zero means meetings have consumed your minimum free time.",
+        "presets": [
+          {
+            "key": "seven-meetings",
+            "label": "Seven meetings · 75 min focus",
+            "values": {
+              "workHours": 40,
+              "meetingCount": 7,
+              "avgMeetingMinutes": 50,
+              "backToBackPairs": 2,
+              "recoveryMinutes": 15,
+              "minBufferPct": 20,
+              "longestFocusBlock": 75,
+              "targetFocusBlock": 90
+            }
+          },
+          {
+            "key": "meeting-heavy",
+            "label": "Meeting-heavy · 45 min focus",
+            "values": {
+              "workHours": 40,
+              "meetingCount": 14,
+              "avgMeetingMinutes": 55,
+              "backToBackPairs": 4,
+              "recoveryMinutes": 15,
+              "minBufferPct": 20,
+              "longestFocusBlock": 45,
+              "targetFocusBlock": 90
+            }
+          },
+          {
+            "key": "fragmented",
+            "label": "Fragmented · ten short calls",
+            "values": {
+              "workHours": 40,
+              "meetingCount": 10,
+              "avgMeetingMinutes": 30,
+              "backToBackPairs": 6,
+              "recoveryMinutes": 20,
+              "minBufferPct": 25,
+              "longestFocusBlock": 45,
+              "targetFocusBlock": 90
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "workHours",
+            "label": "Working hours",
+            "type": "number",
+            "default": 40,
+            "min": 1,
+            "max": 80,
+            "step": 1,
+            "unit": "h"
+          },
+          {
+            "key": "meetingCount",
+            "label": "Meetings per week",
+            "type": "number",
+            "default": 7,
+            "min": 0,
+            "max": 60,
+            "step": 1
+          },
+          {
+            "key": "avgMeetingMinutes",
+            "label": "Average meeting length",
+            "type": "number",
+            "default": 50,
+            "min": 5,
+            "max": 240,
+            "step": 5,
+            "unit": "min"
+          },
+          {
+            "key": "backToBackPairs",
+            "label": "Back-to-back pairs",
+            "type": "number",
+            "default": 2,
+            "min": 0,
+            "max": 30,
+            "step": 1
+          },
+          {
+            "key": "recoveryMinutes",
+            "label": "Recovery per pair",
+            "type": "number",
+            "default": 15,
+            "min": 0,
+            "max": 60,
+            "step": 5,
+            "unit": "min"
+          },
+          {
+            "key": "minBufferPct",
+            "label": "Minimum buffer",
+            "type": "range",
+            "default": 20,
+            "min": 5,
+            "max": 50,
+            "step": 1,
+            "unit": "%"
+          },
+          {
+            "key": "longestFocusBlock",
+            "label": "Longest focus block",
+            "type": "number",
+            "default": 75,
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "unit": "min"
+          },
+          {
+            "key": "targetFocusBlock",
+            "label": "Target focus block",
+            "type": "number",
+            "default": 90,
+            "min": 30,
+            "max": 240,
+            "step": 5,
+            "unit": "min"
+          }
+        ],
+        "compute": "var work=Math.max(1,Number(v.workHours));var count=Math.max(0,Math.round(Number(v.meetingCount)));var avg=Math.max(1,Number(v.avgMeetingMinutes));var pairs=Math.max(0,Math.round(Number(v.backToBackPairs)));var recovery=Math.max(0,Number(v.recoveryMinutes));var minBuffer=Math.max(0,Number(v.minBufferPct));var longest=Math.max(0,Number(v.longestFocusBlock));var target=Math.max(0,Number(v.targetFocusBlock));var meetingHours=count*avg/60;var meetingPct=work>0?meetingHours/work*100:0;var recoveryHours=pairs*recovery/60;var freeHours=Math.max(0,work-meetingHours-recoveryHours);var freePct=work>0?freeHours/work*100:0;var bufferGap=freePct-minBuffer;var focusGap=target-longest;return {meetingHours:meetingHours,meetingPct:meetingPct,freeHours:freeHours,bufferGap:bufferGap,freePct:freePct,backToBackLost:recoveryHours,focusGap:focusGap,longestFocusBlock:longest,targetFocusBlock:target,meetingCount:count};",
+        "results": [
+          {
+            "key": "meetingHours",
+            "label": "Meeting hours",
+            "format": "number",
+            "digits": 1,
+            "sub": "Meetings per week × average length"
+          },
+          {
+            "key": "meetingPct",
+            "label": "Meeting share",
+            "format": "percent",
+            "digits": 1,
+            "sub": "Meeting hours ÷ working hours"
+          },
+          {
+            "key": "freeHours",
+            "label": "Free hours",
+            "format": "number",
+            "digits": 1,
+            "sub": "After meetings and recovery time"
+          },
+          {
+            "key": "bufferGap",
+            "label": "Buffer margin",
+            "format": "number",
+            "digits": 1,
+            "sub": "Points above or below the minimum buffer"
+          }
+        ],
+        "breakdown": [
+          {
+            "key": "backToBackLost",
+            "label": "Back-to-back recovery hours",
+            "format": "number",
+            "digits": 2
+          },
+          {
+            "key": "freePct",
+            "label": "Free share of week",
+            "format": "percent",
+            "digits": 1
+          },
+          {
+            "key": "focusGap",
+            "label": "Focus block gap (min)",
+            "format": "number",
+            "digits": 0
+          },
+          {
+            "key": "longestFocusBlock",
+            "label": "Longest focus block (min)",
+            "format": "number",
+            "digits": 0
+          },
+          {
+            "key": "targetFocusBlock",
+            "label": "Target focus block (min)",
+            "format": "number",
+            "digits": 0
+          },
+          {
+            "key": "meetingCount",
+            "label": "Meetings per week",
+            "format": "integer"
+          }
+        ],
+        "tips": [
+          {
+            "when": "m.meetingPct > 30",
+            "level": "warn",
+            "text": "Meetings take more than 30% of the working week. Review recurring calls and protect at least one meeting-free morning."
+          },
+          {
+            "when": "m.focusGap > 0",
+            "level": "info",
+            "text": "The longest focus block is shorter than the target. Cluster meetings on fewer days to create one uninterrupted block."
+          },
+          {
+            "when": "m.bufferGap < 0",
+            "level": "warn",
+            "text": "Free time is below the minimum buffer. Move or decline a meeting before adding any new commitment to the week."
+          },
+          {
+            "when": "m.meetingPct <= 25",
+            "level": "ok",
+            "text": "Meeting load is within a healthy range. Keep the longest focus block on the calendar and defend it."
+          }
+        ],
+        "copy": {
+          "title": "WEEKCADENCE — MEETING LOAD CHECK",
+          "lines": [
+            "Week: {workHours} h · {meetingCount} meetings × {avgMeetingMinutes} min = {meetingHours} h ({meetingPct})",
+            "Back-to-back recovery: {backToBackPairs} pairs × {recoveryMinutes} min = {backToBackLost} h",
+            "Free hours: {freeHours} h · free share: {freePct} · buffer margin: {bufferGap} points",
+            "Longest focus block: {longestFocusBlock} min · target: {targetFocusBlock} min · gap: {focusGap} min"
+          ],
+          "footer": "Cluster meetings where possible and protect one uninterrupted focus block before the week begins."
+        }
+      }
+    },
+    {
+      "slug": "priority-workload-balancer",
+      "name": "Weekly 3-3-3 Priority Workload Balancer",
+      "navLabel": "Priority Balancer",
+      "navHint": "Must, should and nice hours",
+      "cardTitle": "Weekly 3-3-3 Priority Workload Balancer",
+      "cardDescription": "Balance must-do, should-do and nice-to-do hours against usable deep work, energy and buffer.",
+      "cardCta": "Balance the week",
+      "icon": "list",
+      "seoTitle": "Weekly 3-3-3 Priority Workload Balancer (Free) | WeekCadence",
+      "seoDescription": "Free weekly priority balancer: enter must, should and nice hours, deep-work capacity, admin, energy and buffer to see usable capacity, load percentage and hours to cut.",
+      "eyebrow": "Free priority planning tool",
+      "heroTitle": "Weekly 3-3-3 Priority Workload Balancer",
+      "heroLead": "Fit the week's priorities inside the deep work you actually have, not the hours you wish you had.",
+      "metaPills": [
+        "No sign-up",
+        "Must / should / nice",
+        "Works on mobile"
+      ],
+      "intro": "A priority list is not a plan until it fits the week. The 3-3-3 balance gives you three must-do outcomes, three supporting tasks and three nice-to-have ideas, then compares the committed hours with usable deep work after buffer, admin and energy are accounted for. The result is a cut list before Monday instead of a guilt list on Friday.",
+      "formulaTitle": "How the priority balance is calculated",
+      "formulaLead": "Deep-work capacity is reduced by buffer and admin, adjusted by an energy factor, and compared with the hours committed to must, should and nice tasks.",
+      "formulas": [
+        {
+          "label": "Usable deep work",
+          "code": "(Deep capacity − Buffer − Admin) × Energy factor",
+          "note": "Energy factor is 0.8 + (Energy score ÷ 10) × 0.25, so a lower-energy week plans less."
+        },
+        {
+          "label": "Committed hours",
+          "code": "Must hours + Should hours + Nice hours",
+          "note": "Count the real time each outcome needs, including review and handoff."
+        },
+        {
+          "label": "Load percentage",
+          "code": "Committed hours ÷ Usable deep work × 100",
+          "note": "Over 100% means something has to move before the week starts."
+        },
+        {
+          "label": "Hours to cut",
+          "code": "Max(0, Committed hours − Usable deep work)",
+          "note": "Cut nice-to-haves first, then downgrade or split should-do tasks."
+        }
+      ],
+      "formulaTable": {
+        "head": [
+          "What you need",
+          "Formula",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Deep capacity",
+            "From the capacity calculator",
+            "18.0 h"
+          ],
+          [
+            "Buffer",
+            "18.0 × 15%",
+            "2.7 h"
+          ],
+          [
+            "Admin",
+            "Messages and coordination",
+            "4.0 h"
+          ],
+          [
+            "Usable before energy",
+            "18.0 − 2.7 − 4.0",
+            "11.3 h"
+          ],
+          [
+            "Energy factor",
+            "0.8 + (7 ÷ 10) × 0.25",
+            "0.975"
+          ],
+          [
+            "Usable deep work",
+            "11.3 × 0.975",
+            "11.0 h"
+          ],
+          [
+            "Committed hours",
+            "6 must + 4 should + 3 nice",
+            "13.0 h"
+          ],
+          [
+            "Load",
+            "13.0 ÷ 11.0",
+            "118%"
+          ]
+        ]
+      },
+      "howToTitle": "How to balance the week before Monday",
+      "steps": [
+        "Enter the deep-work capacity from the capacity calculator, then subtract a buffer and the admin hours you still have to do during the week.",
+        "Set an energy score from 1 to 10 for the week ahead. Travel, poor sleep or a heavy meeting load should lower it.",
+        "List three must-do outcomes and add up the hours each one needs. Do not count a task as one hour if it usually takes three.",
+        "Add three supporting should-do tasks and three nice-to-have ideas. The nice list is where you cut first when the load is over 100%.",
+        "If the load is above 100%, cut hours from nice and should until the week fits. A plan with a little spare capacity is more likely to survive a surprise."
+      ],
+      "notes": [
+        {
+          "heading": "Must-do is smaller than most lists",
+          "body": "If everything is a must, nothing is. Keep the must list to three outcomes that would make the week worthwhile even if everything else slipped. Supporting tasks and nice-to-have ideas can wait a week or move to a later date. Writing the must list first makes the trade-off visible when the week gets interrupted."
+        },
+        {
+          "heading": "Energy is a planning input",
+          "body": "Two weeks with the same calendar can have very different capacity. A week with travel, a cold or three late nights should plan less deep work, not the same amount with more determination. The energy factor is a small adjustment, not an excuse. It keeps the plan honest enough to be useful on Wednesday afternoon."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What is the 3-3-3 weekly priority method?",
+          "a": "It is a simple balance of three must-do outcomes, three supporting tasks and three nice-to-have ideas. The point is to keep the must list small and to hold all three buckets against real deep-work capacity before committing."
+        },
+        {
+          "q": "What should I cut first when the week is overloaded?",
+          "a": "Cut nice-to-have ideas first, then downgrade should-do tasks to a smaller version or move them to next week. Protect the three must-do outcomes and the buffer. If the must list still does not fit, the problem is scope, not scheduling."
+        },
+        {
+          "q": "How do I choose an energy score?",
+          "a": "Use 8–10 for a well-rested week with normal meetings, 5–7 for an average or slightly disrupted week, and 1–4 for travel, illness or a week with very little sleep. Be honest rather than aspirational; the score only helps if it reflects the week you are planning."
+        }
+      ],
+      "calc": {
+        "title": "Weekly 3-3-3 Priority Workload Balancer",
+        "subtitle": "Must, should and nice hours against usable deep work.",
+        "kicker": "Priority balance",
+        "note": "Use real task hours, not optimistic estimates. Cut nice-to-have work first when load exceeds 100%.",
+        "presets": [
+          {
+            "key": "balanced-week",
+            "label": "Balanced week",
+            "values": {
+              "mustHours": 6,
+              "shouldHours": 4,
+              "niceHours": 3,
+              "deepHoursAvailable": 18,
+              "adminHours": 4,
+              "energyScore": 7,
+              "bufferPct": 15
+            }
+          },
+          {
+            "key": "overloaded-week",
+            "label": "Overloaded week",
+            "values": {
+              "mustHours": 9,
+              "shouldHours": 7,
+              "niceHours": 6,
+              "deepHoursAvailable": 18,
+              "adminHours": 5,
+              "energyScore": 5,
+              "bufferPct": 15
+            }
+          },
+          {
+            "key": "light-week",
+            "label": "Light week",
+            "values": {
+              "mustHours": 4,
+              "shouldHours": 3,
+              "niceHours": 2,
+              "deepHoursAvailable": 16,
+              "adminHours": 3,
+              "energyScore": 8,
+              "bufferPct": 20
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "mustHours",
+            "label": "Must-do hours",
+            "type": "number",
+            "default": 6,
+            "min": 0,
+            "max": 80,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "shouldHours",
+            "label": "Should-do hours",
+            "type": "number",
+            "default": 4,
+            "min": 0,
+            "max": 80,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "niceHours",
+            "label": "Nice-to-have hours",
+            "type": "number",
+            "default": 3,
+            "min": 0,
+            "max": 80,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "deepHoursAvailable",
+            "label": "Deep-work capacity",
+            "type": "number",
+            "default": 18,
+            "min": 0,
+            "max": 80,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "adminHours",
+            "label": "Admin still in the week",
+            "type": "number",
+            "default": 4,
+            "min": 0,
+            "max": 80,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "energyScore",
+            "label": "Energy score",
+            "type": "range",
+            "default": 7,
+            "min": 1,
+            "max": 10,
+            "step": 0.5,
+            "hint": "1 is exhausted; 10 is well rested."
+          },
+          {
+            "key": "bufferPct",
+            "label": "Buffer",
+            "type": "range",
+            "default": 15,
+            "min": 0,
+            "max": 40,
+            "step": 1,
+            "unit": "%"
+          }
+        ],
+        "compute": "var must=Math.max(0,Number(v.mustHours));var should=Math.max(0,Number(v.shouldHours));var nice=Math.max(0,Number(v.niceHours));var deep=Math.max(0,Number(v.deepHoursAvailable));var admin=Math.max(0,Number(v.adminHours));var energy=Math.min(10,Math.max(1,Number(v.energyScore)));var bufferPct=Math.min(60,Math.max(0,Number(v.bufferPct)));var bufferHours=deep*bufferPct/100;var beforeEnergy=Math.max(0,deep-bufferHours-admin);var energyFactor=0.8+(energy/10)*0.25;var usable=beforeEnergy*energyFactor;var committed=must+should+nice;var loadPct=usable>0?committed/usable*100:0;var cutHours=Math.max(0,committed-usable);var surplusHours=Math.max(0,usable-committed);var mustShare=committed>0?must/committed*100:0;return {usableHours:usable,loadPct:loadPct,cutHours:cutHours,protectedBufferHours:bufferHours,bufferHours:bufferHours,committedHours:committed,energyFactor:energyFactor,mustShare:mustShare,surplusHours:surplusHours,beforeEnergy:beforeEnergy};",
+        "results": [
+          {
+            "key": "usableHours",
+            "label": "Usable deep work",
+            "format": "number",
+            "digits": 1,
+            "sub": "After buffer, admin and energy factor"
+          },
+          {
+            "key": "loadPct",
+            "label": "Priority load",
+            "format": "percent",
+            "digits": 0,
+            "sub": "Committed hours ÷ usable deep work"
+          },
+          {
+            "key": "cutHours",
+            "label": "Hours to cut",
+            "format": "number",
+            "digits": 1,
+            "sub": "Committed hours above usable capacity"
+          },
+          {
+            "key": "protectedBufferHours",
+            "label": "Protected buffer",
+            "format": "number",
+            "digits": 2,
+            "sub": "Buffer carved out of deep-work capacity"
+          }
+        ],
+        "breakdown": [
+          {
+            "key": "bufferHours",
+            "label": "Buffer hours",
+            "format": "number",
+            "digits": 2
+          },
+          {
+            "key": "committedHours",
+            "label": "Committed hours",
+            "format": "number",
+            "digits": 1
+          },
+          {
+            "key": "energyFactor",
+            "label": "Energy factor",
+            "format": "number",
+            "digits": 3
+          },
+          {
+            "key": "mustShare",
+            "label": "Must-do share",
+            "format": "percent",
+            "digits": 1
+          },
+          {
+            "key": "surplusHours",
+            "label": "Spare capacity",
+            "format": "number",
+            "digits": 1
+          },
+          {
+            "key": "beforeEnergy",
+            "label": "Usable before energy",
+            "format": "number",
+            "digits": 1
+          }
+        ],
+        "tips": [
+          {
+            "when": "m.loadPct > 100",
+            "level": "warn",
+            "text": "The priority list is over usable capacity. Cut nice-to-have hours first, then shrink or move should-do tasks before Monday."
+          },
+          {
+            "when": "v.niceHours > v.mustHours",
+            "level": "info",
+            "text": "Nice-to-have hours exceed must-do hours. Check that the week is not being planned around the most interesting work instead of the most important."
+          },
+          {
+            "when": "v.energyScore < 5",
+            "level": "info",
+            "text": "A low energy score reduces usable deep work. Plan fewer outcomes and protect recovery time rather than planning a full week."
+          },
+          {
+            "when": "m.loadPct <= 100",
+            "level": "ok",
+            "text": "The priorities fit inside usable capacity. Keep the protected buffer visible on the calendar so it is not filled by default."
+          }
+        ],
+        "copy": {
+          "title": "WEEKCADENCE — 3-3-3 PRIORITY BALANCE",
+          "lines": [
+            "Must {mustHours} h + should {shouldHours} h + nice {niceHours} h = {committedHours} h committed",
+            "Deep capacity: {deepHoursAvailable} h · buffer {bufferPct}% = {bufferHours} h · admin {adminHours} h",
+            "Energy score {energyScore}/10 · factor {energyFactor} · usable deep work: {usableHours} h",
+            "Load: {loadPct} · hours to cut: {cutHours} · spare capacity: {surplusHours} h"
+          ],
+          "footer": "If load is over 100%, cut nice-to-have work first. A plan that fits is more useful than a list that inspires."
+        }
+      }
+    },
+    {
+      "slug": "weekly-review-scorer",
+      "name": "End-of-Week Focus & Review Score Calculator",
+      "navLabel": "Weekly Review Scorer",
+      "navHint": "Completion, focus and energy score",
+      "cardTitle": "End-of-Week Focus & Review Score Calculator",
+      "cardDescription": "Score priority completion, deep-work completion, energy, distractions and carryover to close the week with one clear adjustment.",
+      "cardCta": "Score the week",
+      "icon": "check",
+      "seoTitle": "End-of-Week Focus & Review Score Calculator (Free) | WeekCadence",
+      "seoDescription": "Free weekly review calculator: enter priorities completed, deep-work planned and done, average energy, distractions and carryover tasks to get a weekly review score and grade.",
+      "eyebrow": "Free weekly review tool",
+      "heroTitle": "End-of-Week Focus & Review Score Calculator",
+      "heroLead": "Turn the week into a score, a pattern and one concrete change for next week.",
+      "metaPills": [
+        "No sign-up",
+        "Review score + grade",
+        "Works on mobile"
+      ],
+      "intro": "A weekly review that lists finished tasks does not change the next week. A useful review compares what was planned with what happened, looks at deep work, energy and distractions, and then chooses one adjustment. This scorer turns those inputs into a 0–100 score and a simple grade so the review stays short and honest.",
+      "formulaTitle": "How the weekly review score is built",
+      "formulaLead": "Completion and deep-work ratios carry most of the weight, energy and distractions add context, and carryover tasks take a small penalty.",
+      "formulas": [
+        {
+          "label": "Priority completion",
+          "code": "Completed priorities ÷ Planned priorities × 100",
+          "note": "Count outcomes finished this week, not tasks that received some attention."
+        },
+        {
+          "label": "Deep-work completion",
+          "code": "Deep hours done ÷ Deep hours planned × 100",
+          "note": "Use the same deep hours you planned on Monday."
+        },
+        {
+          "label": "Weighted base score",
+          "code": "Completion × 0.35 + Deep work × 0.35 + Energy × 10 × 0.20 + Distraction score × 0.10",
+          "note": "Distraction score is 100 minus 8 points per logged distraction, floored at 0."
+        },
+        {
+          "label": "Final review score",
+          "code": "Max(0, Base score − Min(30, Carryover tasks × 3))",
+          "note": "Carryover is capped so one busy week does not erase the whole score."
+        }
+      ],
+      "formulaTable": {
+        "head": [
+          "What you need",
+          "Formula",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Priority completion",
+            "4 of 5 priorities",
+            "80.0%"
+          ],
+          [
+            "Deep-work completion",
+            "13 of 16 hours",
+            "81.3%"
+          ],
+          [
+            "Energy points",
+            "7 × 10",
+            "70"
+          ],
+          [
+            "Distraction score",
+            "100 − 4 × 8",
+            "68"
+          ],
+          [
+            "Weighted base",
+            "80 × 0.35 + 81.3 × 0.35 + 70 × 0.20 + 68 × 0.10",
+            "77.2"
+          ],
+          [
+            "Carryover penalty",
+            "2 tasks × 3",
+            "6"
+          ],
+          [
+            "Final score",
+            "77.2 − 6",
+            "71.2"
+          ],
+          [
+            "Grade",
+            "70–84.9 band",
+            "Solid week"
+          ]
+        ]
+      },
+      "howToTitle": "How to run a weekly review that changes next week",
+      "steps": [
+        "Enter the number of priorities you planned and how many were actually finished. Be strict: partially done is not finished.",
+        "Enter deep hours planned and deep hours actually completed from your calendar or focus log.",
+        "Rate average energy from 1 to 10 and count distractions you logged, such as unnecessary phone checks or unplanned meetings.",
+        "Count carryover tasks that moved to next week. A carryover is not a failure if the week's must-do outcomes were met.",
+        "Read the score and grade, then write one change for next week. One change that sticks beats five that are forgotten by Tuesday."
+      ],
+      "notes": [
+        {
+          "heading": "Score patterns, not your worth",
+          "body": "The score is a pattern detector. A run of low deep-work scores with high energy often means the calendar is fragmented. High completion with low energy often means the week was overplanned. Low completion with low distractions may mean the priorities were too large. None of those patterns is a character judgment; each one points to a specific change for next week."
+        },
+        {
+          "heading": "Carryover needs a reason",
+          "body": "When a task carries over, write a short reason next to it: meeting overrun, dependency, unclear brief, underestimated hours or simply not a priority. Reasons turn carryover from guilt into information. If the same reason repeats for three weeks, the fix is in the plan, not in more effort."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What is a good weekly review score?",
+          "a": "There is no perfect score. A consistent 70–85 usually means the week was realistic and well protected. Scores above 90 are strong but should not be chased every week; a score below 50 is a signal to change scope, meeting load or recovery, not to work longer."
+        },
+        {
+          "q": "How should I count distractions?",
+          "a": "Log the interruptions that pulled you out of planned work for more than a few minutes: unplanned calls, social media checks, repeated inbox visits or a meeting that replaced a focus block. Keep the count honest but not obsessive; the trend matters more than the exact number."
+        },
+        {
+          "q": "What if I did not plan deep hours at the start of the week?",
+          "a": "Use your best estimate from the calendar or focus blocks you intended to protect. The comparison is still useful, and after two or three weeks you will have a real baseline for planned and actual deep work."
+        }
+      ],
+      "calc": {
+        "title": "End-of-Week Focus & Review Score Calculator",
+        "subtitle": "Completion, deep work, energy and distractions to a review score.",
+        "kicker": "Weekly review",
+        "note": "Use the numbers from the week that just ended, not the week you hoped to have.",
+        "presets": [
+          {
+            "key": "solid-week",
+            "label": "Solid week",
+            "values": {
+              "plannedPriorities": 5,
+              "completedPriorities": 4,
+              "deepPlanned": 16,
+              "deepDone": 13,
+              "energyAvg": 7,
+              "distractions": 4,
+              "carryoverTasks": 2
+            }
+          },
+          {
+            "key": "strong-week",
+            "label": "Strong week",
+            "values": {
+              "plannedPriorities": 6,
+              "completedPriorities": 6,
+              "deepPlanned": 18,
+              "deepDone": 18,
+              "energyAvg": 8,
+              "distractions": 2,
+              "carryoverTasks": 1
+            }
+          },
+          {
+            "key": "fragmented-week",
+            "label": "Fragmented week",
+            "values": {
+              "plannedPriorities": 5,
+              "completedPriorities": 2,
+              "deepPlanned": 16,
+              "deepDone": 9,
+              "energyAvg": 5.5,
+              "distractions": 9,
+              "carryoverTasks": 6
+            }
+          }
+        ],
+        "fields": [
+          {
+            "key": "plannedPriorities",
+            "label": "Priorities planned",
+            "type": "number",
+            "default": 5,
+            "min": 1,
+            "max": 30,
+            "step": 1
+          },
+          {
+            "key": "completedPriorities",
+            "label": "Priorities completed",
+            "type": "number",
+            "default": 4,
+            "min": 0,
+            "max": 30,
+            "step": 1
+          },
+          {
+            "key": "deepPlanned",
+            "label": "Deep hours planned",
+            "type": "number",
+            "default": 16,
+            "min": 0,
+            "max": 80,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "deepDone",
+            "label": "Deep hours completed",
+            "type": "number",
+            "default": 13,
+            "min": 0,
+            "max": 80,
+            "step": 0.5,
+            "unit": "h"
+          },
+          {
+            "key": "energyAvg",
+            "label": "Average energy",
+            "type": "range",
+            "default": 7,
+            "min": 1,
+            "max": 10,
+            "step": 0.5,
+            "hint": "1 is exhausted; 10 is well rested."
+          },
+          {
+            "key": "distractions",
+            "label": "Distractions logged",
+            "type": "number",
+            "default": 4,
+            "min": 0,
+            "max": 40,
+            "step": 1
+          },
+          {
+            "key": "carryoverTasks",
+            "label": "Carryover tasks",
+            "type": "number",
+            "default": 2,
+            "min": 0,
+            "max": 40,
+            "step": 1
+          }
+        ],
+        "compute": "var planned=Math.max(1,Math.round(Number(v.plannedPriorities)));var completed=Math.max(0,Math.round(Number(v.completedPriorities)));var deepPlanned=Math.max(0,Number(v.deepPlanned));var deepDone=Math.max(0,Number(v.deepDone));var energy=Math.min(10,Math.max(1,Number(v.energyAvg)));var distractions=Math.max(0,Math.round(Number(v.distractions)));var carryover=Math.max(0,Math.round(Number(v.carryoverTasks)));var completion=Math.min(120,completed/planned*100);var deepPct=deepPlanned>0?Math.min(120,deepDone/deepPlanned*100):0;var energyPoints=energy*10;var distractionScore=Math.max(0,100-distractions*8);var baseScore=completion*0.35+deepPct*0.35+energyPoints*0.20+distractionScore*0.10;var carryPenalty=Math.min(30,carryover*3);var score=Math.max(0,Math.min(100,baseScore-carryPenalty));var grade=score>=85?'Strong week':(score>=70?'Solid week':(score>=50?'Mixed week':'Reset next week'));return {reviewScore:score,completionPct:completion,deepPct:deepPct,grade:grade,baseScore:baseScore,carryPenalty:carryPenalty,energyPoints:energyPoints,distractionScore:distractionScore};",
+        "results": [
+          {
+            "key": "reviewScore",
+            "label": "Review score",
+            "format": "number",
+            "digits": 0,
+            "sub": "0–100 weighted weekly score"
+          },
+          {
+            "key": "completionPct",
+            "label": "Priority completion",
+            "format": "percent",
+            "digits": 0,
+            "sub": "Completed priorities ÷ planned priorities"
+          },
+          {
+            "key": "deepPct",
+            "label": "Deep-work completion",
+            "format": "percent",
+            "digits": 0,
+            "sub": "Deep hours done ÷ deep hours planned"
+          },
+          {
+            "key": "grade",
+            "label": "Week grade",
+            "format": "text",
+            "sub": "Strong, solid, mixed or reset"
+          }
+        ],
+        "breakdown": [
+          {
+            "key": "energyPoints",
+            "label": "Energy points",
+            "format": "number",
+            "digits": 0
+          },
+          {
+            "key": "distractionScore",
+            "label": "Distraction score",
+            "format": "number",
+            "digits": 0
+          },
+          {
+            "key": "carryPenalty",
+            "label": "Carryover penalty",
+            "format": "number",
+            "digits": 0
+          },
+          {
+            "key": "baseScore",
+            "label": "Score before carryover",
+            "format": "number",
+            "digits": 1
+          },
+          {
+            "key": "completionPct",
+            "label": "Priority completion",
+            "format": "percent",
+            "digits": 0
+          },
+          {
+            "key": "deepPct",
+            "label": "Deep-work completion",
+            "format": "percent",
+            "digits": 0
+          }
+        ],
+        "tips": [
+          {
+            "when": "m.completionPct < 60",
+            "level": "info",
+            "text": "Fewer than 60% of priorities finished. Check whether the must list was too long or the week was interrupted by meetings."
+          },
+          {
+            "when": "v.energyAvg < 5",
+            "level": "warn",
+            "text": "Average energy was low. Plan a lighter deep-work week and protect recovery before adding more priorities."
+          },
+          {
+            "when": "m.reviewScore >= 80",
+            "level": "ok",
+            "text": "A strong week. Keep the conditions that made it work and write one thing to protect next week."
+          },
+          {
+            "when": "v.distractions > 6",
+            "level": "info",
+            "text": "Several distractions were logged. Pick one recurring source and remove it from the focus block instead of relying on willpower."
+          }
+        ],
+        "copy": {
+          "title": "WEEKCADENCE — SUNDAY REVIEW",
+          "lines": [
+            "Priorities: {completedPriorities} of {plannedPriorities} completed · deep work: {deepDone} of {deepPlanned} hours",
+            "Energy: {energyAvg}/10 · distractions: {distractions} · carryover tasks: {carryoverTasks}",
+            "Review score: {reviewScore} / 100 · grade: {grade}",
+            "Priority completion: {completionPct} · deep-work completion: {deepPct}"
+          ],
+          "footer": "Write one concrete change for next week. The review is finished when the change is on the next plan."
+        }
+      }
+    }
+  ],
+  "keywords": [
+    "realistic weekly schedule template",
+    "weekly deep work capacity calculator",
+    "meeting overload calculator",
+    "3-3-3 weekly priorities",
+    "end of week review template",
+    "weekly planning spreadsheet for professionals",
+    "calm weekly planner printable",
+    "time blocking capacity calculator",
+    "weekly review scorecard",
+    "meeting audit template",
+    "deep work hours per week",
+    "weekly priorities worksheet",
+    "sunday weekly review checklist",
+    "focus time calculator for work",
+    "weekly workload balance template"
+  ],
+  "guides": [
+    "realistic-weekly-deep-work-capacity",
+    "weekly-priority-review-scorecard"
+  ]
+}

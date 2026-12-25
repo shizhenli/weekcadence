@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../config/site.config.json';
+import content from '../data/content.json';
+import { withBase } from '../lib/site';
+
+const mainTool = content.tools[0];
+---
+
+<BaseLayout
+  title={`Page Not Found | ${siteConfig.brandName}`}
+  description={`This page could not be found. Head back to the ${siteConfig.brandName} home page or open the free ${mainTool.name}.`}
+  noindex
+  noCanonical
+>
+  <section class="not-found">
+    <div class="container">
+      <div class="not-found__inner">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1>This number did not make it onto the sheet.</h1>
+        <p>
+          The link may be old, the page may have moved, or a calculation went missing
+          somewhere between the input and the browser. Let’s get you back to something
+          useful.
+        </p>
+        <div class="not-found__actions">
+          <a class="btn btn--primary btn--lg" href={withBase('/')}>Back to home</a>
+          <a class="btn btn--ghost btn--lg" href={withBase('/tools/' + mainTool.slug + '/')}>
+            Try the free calculator
+          </a>
+        </div>
+        <div class="not-found__links">
+          {content.tools.map((tool: any) => (
+            <a href={withBase('/tools/' + tool.slug + '/')}>{tool.navLabel}</a>
+          ))}
+          <a href={withBase('/guides/')}>Guides</a>
+          <a href={withBase('/pro-kit/')}>Pro Kit</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
